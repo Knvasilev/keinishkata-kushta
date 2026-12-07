@@ -12,7 +12,7 @@ booking service. No guest database, admin account, or runtime uploads are includ
 - Bulgarian and English public interface with a responsive layout.
 - Room listings, euro prices, room details, and cover-image management.
 - Room and property galleries with click/swipe navigation and lazy-loaded images.
-- Nearby attractions and a contact form that stores enquiries for the admin.
+- A bilingual [nearby places guide with photographs and driving directions](docs/NEARBY-PLACES-PHASE42.md) and a contact form that stores enquiries for the admin.
 - Whole-property availability with in-place month navigation using AJAX.
 - Admin login with hashed passwords, cookie authentication, login rate limiting,
   failed-attempt lockout, and antiforgery-protected form submissions.
@@ -170,3 +170,7 @@ Social icons are from Bootstrap Icons (MIT); source and license details are in
 Guest-house branding and photographs are project-specific assets. Their inclusion
 does not grant permission to reuse them. No open-source license has been selected
 for the original project code; third-party components retain their own licenses.
+
+The six attraction photographs have individual reuse terms. The
+[photograph register](docs/NEARBY-PLACES-PHASE42.md) and the credits on `/Places`
+identify the source, photographer, adaptation and licence for each.

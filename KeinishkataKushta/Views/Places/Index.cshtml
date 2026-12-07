@@ -1,33 +1,126 @@
 @model List<NearbyPlaceViewModel>
+@inject Microsoft.Extensions.Configuration.IConfiguration Configuration
 
 @{
     ViewData["Title"] = SiteText.T(Context, "NearbyPlaces");
+    var culture = System.Globalization.CultureInfo.GetCultureInfo(SiteText.Lang(Context));
+    string Format(string key, object value) => string.Format(culture, SiteText.T(Context, key), value);
 }
 
-<section class="page-heading">
-    <p class="eyebrow text-gold">@SiteText.T(Context, "NearbyPlaces")</p>
-    <h1>@SiteText.T(Context, "NearbyTitle")</h1>
-    <p class="lead">@SiteText.T(Context, "NearbyIntro")</p>
-</section>
-
-<section class="container-xxl">
-    <div class="places-bento">
+<section class="places-guide" aria-labelledby="places-title">
+  <div class="places-container">
+    <header class="places-heading">
+        <div>
+            <p class="places-region">@SiteText.T(Context, "PlacesRegion")</p>
+            <h1 id="places-title">@SiteText.T(Context, "NearbyTitle")</h1>
+        </div>
+        <p class="places-intro">@SiteText.T(Context, "NearbyIntro")</p>
+    </header>
+    <div class="places-grid">
         @foreach (var place in Model)
         {
             <article class="place-card">
-                <div class="place-card-top">
-                    <span class="place-category">@place.Category</span>
-                    <span class="place-distance">@place.Distance</span>
+                <div class="place-media">
+                    <span class="place-photo-fallback" hidden="@(place.Photo != null)">@SiteText.T(Context, "PlacePhotoUnavailable")</span>
+                    @if (place.Photo is { } photo)
+                    {
+                        var small = Url.Content($"~/images/places/{photo.Slug}-480.webp");
+                        var large = Url.Content($"~/images/places/{photo.Slug}-960.webp");
+                        <img src="@large" srcset="@small 480w, @large 960w" sizes="(min-width: 1240px) 576px, (min-width: 768px) 47vw, 94vw"
+                             width="960" height="600" loading="@(place == Model[0] ? "eager" : "lazy")" decoding="async" alt="@photo.Alt" />
+                        @if (photo.Caption != null)
+                        {
+                            <span class="place-photo-caption">@photo.Caption</span>
+                        }
+                    }
                 </div>
-                <h2>@place.Name</h2>
-                <p>@place.Description</p>
-                <div class="d-flex flex-wrap gap-2 mt-auto">
-                    <a class="btn btn-sm btn-outline-primary" href="@place.VisitUrl" target="_blank" rel="noopener">@SiteText.T(Context, "LearnMore")</a>
-                    <a class="btn btn-sm btn-primary" href="@place.MapUrl" target="_blank" rel="noopener">@SiteText.T(Context, "OpenMap")</a>
+                <div class="place-panel">
+                    <div class="place-card-top">
+                        <span class="place-category">@place.Category</span>
+                        <span class="place-distance">@place.Locality</span>
+                    </div>
+                    <h2>@place.Name</h2>
+                    <p>@place.Description</p>
+                    @if (place.Drive is { } drive && (drive.Kilometres.HasValue || drive.Minutes.HasValue))
+                    {
+                        <p class="place-drive">
+                            <span class="visually-hidden">@SiteText.T(Context, "NearbyDriveFromHouse")</span>
+                            <span class="place-drive-values">
+                                @if (drive.Kilometres is decimal distance)
+                                {
+                                    <span class="place-drive-value">
+                                        <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M16 8c0 4-6 10-6 10S4 12 4 8a6 6 0 1 1 12 0Z"/><circle cx="10" cy="8" r="2"/></svg>
+                                        @Format("NearbyKilometres", distance)
+                                    </span>
+                                }
+                                @if (drive.Kilometres.HasValue && drive.Minutes.HasValue)
+                                {
+                                    <span class="place-drive-separator" aria-hidden="true">·</span>
+                                }
+                                @if (drive.Minutes is int minutes)
+                                {
+                                    <span class="place-drive-value">
+                                        <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="m3 9 2-5h10l2 5M3 9h14v6H3zM5 15v2m10-2v2M6 12h1m6 0h1"/></svg>
+                                        @Format("NearbyMinutes", minutes)
+                                    </span>
+                                }
+                            </span>
+                            @if (!string.IsNullOrWhiteSpace(drive.Destination))
+                            {
+                                <span class="place-arrival">@Format("NearbyArrival", drive.Destination)</span>
+                            }
+                        </p>
+                    }
+                    @if (place.Walk is { } walk)
+                    {
+                        <p class="place-walk">
+                            <strong>@SiteText.T(Context, "NearbyWalkingTrail")</strong> · ≈ @Format("NearbyKilometres", walk.Kilometres) (@SiteText.T(Context, walk.Type.ToString()))
+                            <span class="place-walk-name">@walk.Name</span>
+                        </p>
+                    }
+                    else if (place.SuggestedVisitMinutes is int visitMinutes)
+                    {
+                        <p class="place-visit"><strong>@SiteText.T(Context, "NearbyVisit")</strong> · @Format("NearbyMinutes", visitMinutes)</p>
+                    }
+                    @if (place.PointsOfInterest.Count > 0)
+                    {
+                        <h3 class="h6">@SiteText.T(Context, "WhatToSee")</h3>
+                        <ul>
+                            @foreach (var stop in place.PointsOfInterest)
+                            {
+                                <li>@stop</li>
+                            }
+                        </ul>
+                    }
+                    <div class="place-actions">
+                        @if (place.Drive?.ArrivalCoordinates is { } coordinates)
+                        {
+                            <a class="btn btn-primary" href="@SiteContact.DrivingDirections(Configuration, coordinates)" target="_blank" rel="noopener noreferrer">@SiteText.T(Context, "DirectionsFromHouse")<span class="visually-hidden"> — @place.Name</span></a>
+                        }
+                        <a class="place-more" href="@place.VisitUrl" target="_blank" rel="noopener noreferrer">@SiteText.T(Context, "LearnMore")<span class="visually-hidden"> — @place.Name</span></a>
+                    </div>
                 </div>
             </article>
         }
     </div>
+    <p class="place-route-note">@SiteText.T(Context, "PlaceDrivingEstimates") <a href="https://www.openstreetmap.org/copyright">@SiteText.T(Context, "OpenStreetMapCredit")</a></p>
+    @if (Model.Any(place => place.Photo != null))
+    {
+        <details class="place-credits">
+            <summary>@SiteText.T(Context, "PlacePhotoCredits")</summary>
+            <p>@SiteText.T(Context, "PlacePhotoChanges")</p>
+            <ul>
+                @foreach (var place in Model)
+                {
+                    if (place.Photo is { } credit)
+                    {
+                        <li><a href="@($"https://commons.wikimedia.org/wiki/File:{credit.SourceFile}")">@credit.SourceFile.Replace('_', ' ')</a> — @credit.Author · <a href="@credit.LicenseUrl">@credit.License</a></li>
+                    }
+                }
+            </ul>
+        </details>
+    }
+  </div>
 </section>
 
 <section class="section-block">
@@ -45,3 +138,7 @@
         </div>
     </div>
 </section>
+
+@section Scripts {
+    <script src="~/js/places.js" asp-append-version="true"></script>
+}

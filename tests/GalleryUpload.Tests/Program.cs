@@ -16,6 +16,8 @@ using Microsoft.Extensions.Logging.Abstractions;
 
 var tests = new (string Name, Func<Task> Run)[]
 {
+    ("Nearby places render in order with bilingual stops, maps and verified travel details", NearbyPlacesChecks.FeaturedPages),
+    ("Nearby places render partial driving data and visit durations independently", NearbyPlacesChecks.OptionalTravel),
     ("Bulk captions save both languages and preserve public fallback, files, ordering and covers", CaptionBatchChecks.MultipleAndPublic),
     ("Bulk captions preserve untouched concurrent values and roll back stale batches", CaptionBatchChecks.SelectiveAndStale),
     ("Bulk captions validate all rows, retain drafts, reject foreign IDs and support subsets and clearing", CaptionBatchChecks.ValidationAndScope),

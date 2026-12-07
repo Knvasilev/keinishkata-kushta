@@ -1,6 +1,6 @@
 # Safe development roadmap
 
-Prepared 2026-11-12 from baseline `b95618a`. Every task below is proposed and unchecked. The audit made documentation changes only. P0 means a pre-release safety prerequisite; P1 means a high-value correctness/usability improvement; P2 means a later enhancement. No estimates or implementation promises are implied.
+Prepared 2026-11-12 from baseline `b95618a`. The original audit made documentation changes only. Implementation status is recorded inline where confirmed. P0 means a pre-release safety prerequisite; P1 means a high-value correctness/usability improvement; P2 means a later enhancement. No estimates or implementation promises are implied.
 
 ## Phase 0 — Establish a reproducible baseline (P0)
 
@@ -49,7 +49,7 @@ Acceptance: reviewable design and content specification, route compatibility lis
 1. Shared public layout/navigation/footer and tokens.
 2. Homepage and room cards/list/details.
 3. Property gallery and lightbox consistency.
-4. Contact and nearby places.
+4. Contact and nearby places. **Nearby Attractions complete**, owner-approved on 7 December 2026. [Implementation and verification](docs/NEARBY-PLACES-PHASE42.md)
 5. Calendar visual integration, preserving date policy and AJAX/native fallbacks.
 6. Admin forms, tables and navigation.
 

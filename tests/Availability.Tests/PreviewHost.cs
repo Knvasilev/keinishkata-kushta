@@ -157,6 +157,12 @@ internal static class PreviewHost
                 context.Result = new ViewResult { ViewName = "/Views/Home/Index.cshtml", ViewData = homeViewData };
                 return Task.CompletedTask;
             }
+            // Places builds its bilingual catalogue in memory and needs no database.
+            if (context.RouteData.Values["controller"]?.ToString() == "Places"
+                && context.RouteData.Values["action"]?.ToString() == "Index"
+                && !context.RouteData.Values.ContainsKey("area") && HttpMethods.IsGet(context.HttpContext.Request.Method))
+                return next();
+
             // Only fixture pages are previewed; all other actions are blocked.
             if (context.RouteData.Values["controller"]?.ToString() != "Availability"
                 || context.RouteData.Values.ContainsKey("area") || !HttpMethods.IsGet(context.HttpContext.Request.Method))

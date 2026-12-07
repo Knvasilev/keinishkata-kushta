@@ -1,5 +1,61 @@
 # Development log
 
+## 2026-12-07 — Finalize approved Nearby Attractions
+
+The owner reported completing the visual review and approved the final BG/EN page. The approved scope includes six photography-led cards, a one-column mobile and two-column desktop grid, grouped Lovech sightseeing, directions from the guest house and credited photographs. Lovech displays 58 km and approximately 55 minutes. Krushuna displays 92 km and approximately 95 minutes. The two travel rows omit their parking descriptions.
+
+Reviewed the full change set from `6bef51c` on `feature/website-redesign` with an empty starting index. The 29 intended files cover the page, its images and attribution, related infrastructure and tests, and documentation. Updated the [roadmap](ROADMAP.md#phase-4--incremental-redesign-implementation-p2-requires-separate-authorization) and [Phase 4.2 guide](docs/NEARBY-PLACES-PHASE42.md). Before publication, the read-only GitHub API reported PR #1 open, draft and unmerged.
+
+The solution and both standalone .NET harnesses rebuilt with zero warnings and errors using `--no-restore -m:1 -v:minimal -p:OutputPath=bin/PlacesFinalVerification/`. All **83 automated regression checks** passed (14 Availability, 35 GalleryUpload and public MVC, 34 JavaScript). The Razor checks cover the featured order, BG/EN copy, the approved travel values, absent parking labels, and all five directions URLs. Local documentation links and Git whitespace checks passed.
+
+A separate headless Chrome run against the database-free preview passed in both languages at 320, 375, 390, 768, 1024 and 1440 CSS pixels. It checked the grid, decoded photos, text overflow, credits, the compact rows, keyboard navigation, reduced motion, enlarged text, image failure and offline calendar fallback. Intercepted directions tabs validated the origin, destinations and driving mode. The preview stopped after testing.
+
+Stone Houses still needs a destination choice, and the precise guest-house driveway and Iskar–Panega driving time are pending local verification. Phone Maps handoff, live routing, physical-device interaction, browser zoom and downloaded web fonts were outside the automated coverage.
+
+## 2026-11-18 — Shorten Varosha and Krushuna travel rows
+
+Made the arrival label optional and omitted it from the Varosha and Krushuna travel rows in both languages. The two rows display their driving icons, distance and time. Their Google Maps buttons still route to the visitor parking points documented in the [Phase 4.2 guide](docs/NEARBY-PLACES-PHASE42.md#travel-information-on-the-cards).
+
+The solution and both .NET harnesses built with zero warnings or errors. All 83 checks passed, including Razor rendering of the shortened BG/EN rows and validation of the Google Maps destinations.
+
+## 2026-11-18 — Update owner driving estimates for Varosha and Krushuna
+
+Published the owner’s approximate drives from Кейнишката къща to Varosha in Lovech (58 km, 55 min) and the Krushuna Waterfalls (92 km, 95 min). The [Phase 4.2 guide](docs/NEARBY-PLACES-PHASE42.md) records their provenance alongside the original OSRM measurements.
+
+The solution and both .NET harnesses built with zero warnings or errors in `bin/TravelMetadataReview/`. All 83 checks passed (14 availability, 35 gallery and public MVC, 34 JavaScript). The rendered-page tests checked the new values in BG/EN and validated the Google Maps origin and destination parameters.
+
+## 2026-11-18 — Refine nearby attraction travel information
+
+Replaced the stacked driving text with a pin and distance, a car and approximate duration, and the existing arrival name. The arrival wraps below the figures on narrow cards. The icons are decorative and the row includes a localized driving label for screen readers. Saeva Dupka’s named 0.45 km round trip has a separate walking label. Partial estimates omit the missing value and separator. Stone Houses has no travel row. The requested BG/EN disclaimer appears once below the grid alongside the existing map-data attribution.
+
+Updated the Places view, its CSS, SiteText translations, NearbyPlacesChecks and the [Phase 4.2 guide](docs/NEARBY-PLACES-PHASE42.md). All published estimates and link targets were preserved. Iskar–Panega still shows 12.5 km and approximately 25 minutes to trailhead parking. The owner’s proposed 15-minute alternative is pending local verification.
+
+The normal Debug build could not replace the in-use web executable. The solution and both standalone harnesses built with zero warnings/errors using single-worker MSBuild and `-p:OutputPath=bin/TravelMetadataReview/`. Ran the freshly built harnesses and all five Node suites: Availability **14/14**, GalleryUpload/public MVC **35/35**, Node **34/34**.
+
+The database-free preview passed BG/EN Chrome checks at 320, 375, 390, 768, 1024 and 1440 CSS pixels. Checked the row and card bounds, localized units, named walking route, empty state, single disclaimer, long titles, doubled root text size at 320px, keyboard focus and reduced motion. Enter opened all five directions links in each language. The browser intercepted each outgoing request and checked its Google Maps URL, origin and destination. Live Maps results, actual driving times, screen-reader speech and physical-device interaction remain manual checks. Captured full-page English desktop and Bulgarian mobile screenshots with system fallback fonts. The refinement awaits visual approval on the existing uncommitted branch.
+
+## 2026-11-18 — Phase 4.2 attraction photography and directions
+
+Continued the uncommitted Phase 4.1 work on `feature/website-redesign` at `6bef51c`. All six bilingual cards now have a 16:10 image in two locally served WebP sizes, descriptive alternative text and accessible photo credits. Cards use one column on phones and two from 768px. The Karlukovo photograph is explicitly captioned. The owner deferred the Stone Houses destination choice, so its driving figures and directions remain unset.
+
+Added five Google Maps directions links using the owner-confirmed street address. Configuration supports changing the origin to coordinates or adding a verified Google origin Place ID. Verified the two published departure points against five road-accessible arrival points in a one-time OSRM car-profile matrix. Both origins snapped to the same road. The geopark route measured 12.54 km and 25.9 minutes, displayed as about 12.5 km and 25 minutes. The Saeva Dupka walk retains its separate 0.45 km round-trip label. [Routes, figures, photo licences and preview instructions](docs/NEARBY-PLACES-PHASE42.md)
+
+Single-worker solution and both harness builds passed with zero warnings/errors. Availability passed **14/14**, GalleryUpload and public MVC passed **35/35**, and the five Node suites passed **34/34**. Checks include directions encoding, configurable origin and Place ID, locale, optional travel data, responsive image markup, and missing or failed images.
+
+Used the isolated preview host with the real Places action. The first sandbox listener was unreachable from Chrome. Restarting the fixture on the browser’s loopback network allowed all twelve BG/EN viewport checks to pass at 320, 375, 390, 768, 1024 and 1440px. Checked mobile menu visibility and keyboard opening/closing, card containment, 16:10 crops, photo decoding, credits disclosure, action focus order, reduced-motion hover, long titles and localized image-error recovery. The isolated calendar preserved its month and showed its error message offline in each language. Adjusted the Bulgarian phone heading after the first screenshot showed a single letter wrapping. The final browser pass verified its first word stays together at every requested width. Saved full-page BG mobile and EN desktop screenshots outside the repository and stopped the preview.
+
+Browser evidence uses Chrome with system fallback fonts. Phone Maps handoff, driveway location, physical-device touch, actual browser zoom and on-the-road timings remain manual checks. The real application, guest database and uploads were outside this work. Phase 4.1 and 4.2 changes remain uncommitted for review.
+
+## 2026-11-18 — Phase 4.1 nearby places content and travel information
+
+Started from a clean working tree at `6bef51c` on `feature/website-redesign`. Updated the existing in-code catalogue and Razor cards for six featured destinations in Bulgarian and English. Lovech now groups the Covered Bridge with four other stops and identifies the zoo as a separate visit in Stratesh Park. Devetashka Cave, Kakrina Inn and Troyan Monastery remain available in the source catalogue.
+
+Added independent fields for locality, a named driving arrival point, driving kilometres/minutes, a named walking route and distance type, and a suggested visit duration. Published the sourced ~0.45 km guided round trip inside Saeva Dupka. The geopark estimate remains provisional, and Stone Houses has no map pending a site choice. The [Phase 4.1 review](docs/NEARBY-PLACES-PHASE41.md) records the previous links, replacement targets, route evidence, photograph requests, changed files and owner decisions.
+
+The default-worker solution build exited with failure and reported zero diagnostics. The single-worker solution and standalone harness builds passed with zero warnings and errors using `--no-restore -m:1 -v:minimal`. Availability passed **14/14**, GalleryUpload passed **35/35**, and the four Node suites passed **31/31**. The two new GalleryUpload checks run the Places action and compiled Razor view in memory. They cover BG/EN card order, descriptions, Lovech stops, parking labels, map omission, localized distance and direction, the contact CTA, and partial or absent travel values.
+
+The web research checked destination identities and source content. Interactive map navigation, exact driving routes and responsive browser/keyboard review remain pending. Scope was confined to content, rendering, tests and documentation. No application startup, live database work, image edits or Phase 4.2 redesign took place.
+
 ## 2026-11-17 — Finalize approved Phase 3.3
 
 Owner approved bulk bilingual gallery caption management and explicitly authorized
