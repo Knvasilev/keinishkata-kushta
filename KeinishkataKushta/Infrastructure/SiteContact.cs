@@ -1,3 +1,5 @@
+using Microsoft.AspNetCore.WebUtilities;
+
 namespace KeinishkataKushta.Infrastructure
 {
     public static class SiteContact
@@ -9,21 +11,39 @@ namespace KeinishkataKushta.Infrastructure
         public const string InstagramUrl = "https://www.instagram.com/keinishkatahouse/";
         public const string MapsUrl = "https://www.google.com/maps/search/?api=1&query=Zahari+Stoyanov+30%2C+Daben%2C+Bulgaria";
         public const string DirectionsOrigin = "Кейнишката къща, ул. Захари Стоянов 30, с. Дъбен, община Луковит, България";
+        private const string DirectionsUrl = "https://www.google.com/maps/dir/";
 
         public static string DrivingDirections(IConfiguration configuration, string arrivalCoordinates)
         {
-            var origin = configuration["Places:DirectionsOrigin"];
+            var (address, placeId) = HouseMapLocation(configuration);
             var parameters = new Dictionary<string, string?>
             {
                 ["api"] = "1",
-                ["origin"] = string.IsNullOrWhiteSpace(origin) ? DirectionsOrigin : origin.Trim(),
+                ["origin"] = address,
                 ["destination"] = arrivalCoordinates,
-                ["travelmode"] = "driving"
+                ["travelmode"] = "driving",
+                ["origin_place_id"] = placeId
             };
+            return QueryHelpers.AddQueryString(DirectionsUrl, parameters);
+        }
+
+        public static string DirectionsToHouse(IConfiguration configuration)
+        {
+            var (address, placeId) = HouseMapLocation(configuration);
+            return QueryHelpers.AddQueryString(DirectionsUrl, new Dictionary<string, string?>
+            {
+                ["api"] = "1",
+                ["destination"] = address,
+                ["destination_place_id"] = placeId
+            });
+        }
+
+        private static (string Address, string? PlaceId) HouseMapLocation(IConfiguration configuration)
+        {
+            var address = configuration["Places:DirectionsOrigin"];
             var placeId = configuration["Places:DirectionsOriginPlaceId"];
-            if (!string.IsNullOrWhiteSpace(placeId))
-                parameters["origin_place_id"] = placeId.Trim();
-            return Microsoft.AspNetCore.WebUtilities.QueryHelpers.AddQueryString("https://www.google.com/maps/dir/", parameters);
+            return (string.IsNullOrWhiteSpace(address) ? DirectionsOrigin : address.Trim(),
+                string.IsNullOrWhiteSpace(placeId) ? null : placeId.Trim());
         }
     }
 }

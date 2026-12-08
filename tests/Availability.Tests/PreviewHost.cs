@@ -157,6 +157,12 @@ internal static class PreviewHost
                 context.Result = new ViewResult { ViewName = "/Views/Home/Index.cshtml", ViewData = homeViewData };
                 return Task.CompletedTask;
             }
+            // Both GET actions render without querying storage. Contact POST stays blocked.
+            if (context.RouteData.Values["controller"]?.ToString() == "Home"
+                && context.RouteData.Values["action"]?.ToString() == "Contact"
+                && !context.RouteData.Values.ContainsKey("area") && HttpMethods.IsGet(context.HttpContext.Request.Method))
+                return next();
+
             // Places builds its bilingual catalogue in memory and needs no database.
             if (context.RouteData.Values["controller"]?.ToString() == "Places"
                 && context.RouteData.Values["action"]?.ToString() == "Index"

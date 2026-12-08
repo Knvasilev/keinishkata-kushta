@@ -16,6 +16,8 @@ using Microsoft.Extensions.Logging.Abstractions;
 
 var tests = new (string Name, Func<Task> Run)[]
 {
+    ("Contact validates, saves and redirects through MVC with bilingual feedback", ContactPageChecks.Submission),
+    ("Contact directions use the verified or configured property location as the destination", ContactPageChecks.Directions),
     ("Nearby places render in order with bilingual stops, maps and verified travel details", NearbyPlacesChecks.FeaturedPages),
     ("Nearby places render partial driving data and visit durations independently", NearbyPlacesChecks.OptionalTravel),
     ("Bulk captions save both languages and preserve public fallback, files, ordering and covers", CaptionBatchChecks.MultipleAndPublic),

@@ -4,6 +4,7 @@ using KeinishkataKushta.Data.Entities;
 using KeinishkataKushta.Models;
 using KeinishkataKushta.Infrastructure;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.ModelBinding;
 using Microsoft.EntityFrameworkCore;
 
 namespace KeinishkataKushta.Controllers
@@ -84,6 +85,19 @@ namespace KeinishkataKushta.Controllers
         {
             if (!ModelState.IsValid)
             {
+                // Translate the annotation keys without clearing attempted values or field state.
+                foreach (var entry in ModelState.Values)
+                {
+                    for (var index = 0; index < entry.Errors.Count; index++)
+                    {
+                        var error = entry.Errors[index];
+                        var message = SiteText.T(HttpContext, error.ErrorMessage);
+                        if (message != error.ErrorMessage)
+                        {
+                            entry.Errors[index] = new ModelError(message);
+                        }
+                    }
+                }
                 return View(model);
             }
 
@@ -99,7 +113,10 @@ namespace KeinishkataKushta.Controllers
             await _db.SaveChangesAsync();
 
             TempData["ContactSuccess"] = true;
-            return RedirectToAction(nameof(Contact));
+            var queryLanguage = Request.Query["lang"].FirstOrDefault();
+            return string.IsNullOrWhiteSpace(queryLanguage)
+                ? RedirectToAction(nameof(Contact))
+                : RedirectToAction(nameof(Contact), new { lang = SiteText.Lang(HttpContext) });
         }
 
         [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]

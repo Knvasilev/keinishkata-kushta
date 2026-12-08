@@ -49,7 +49,7 @@ Acceptance: reviewable design and content specification, route compatibility lis
 1. Shared public layout/navigation/footer and tokens.
 2. Homepage and room cards/list/details.
 3. Property gallery and lightbox consistency.
-4. Contact and nearby places. **Nearby Attractions complete**, owner-approved on 7 December 2026. [Implementation and verification](docs/NEARBY-PLACES-PHASE42.md)
+4. Contact and nearby places. **Nearby Attractions complete**, owner-approved on 7 December 2026. [Implementation and verification](docs/NEARBY-PLACES-PHASE42.md) **Contact redesign complete**, owner-approved on 8 December 2026 after passing all 11 manual checks. [Contact acceptance and verification](DEVLOG.md#2026-12-08--finalize-approved-contact-page)
 5. Calendar visual integration, preserving date policy and AJAX/native fallbacks.
 6. Admin forms, tables and navigation.
 

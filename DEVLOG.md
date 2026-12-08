@@ -1,5 +1,76 @@
 # Development log
 
+## 2026-12-08 — Finalize approved Contact page
+
+The owner reported completing all 11 manual Contact page checks and passing all
+11. The owner approved the page visually and functionally. This is the owner's
+manual acceptance result.
+
+Reviewed the full Contact diff from `9c1332f` on `feature/website-redesign`,
+starting with an empty index. The change set covers the bilingual public page,
+form feedback and directions, the mobile footer reflow fix found during Contact
+QA, the isolated preview, regression tests, and phase documentation. GitHub
+reported PR #1 open, draft and unmerged before finalization.
+
+The solution and both standalone .NET harnesses rebuilt with zero warnings or
+errors using `--no-restore -m:1 -v:minimal -p:OutputPath=bin/ContactFinalVerification/`.
+All 85 automated checks passed: 14 Availability, 37 GalleryUpload and public
+MVC, and 34 JavaScript across five suites. Phase documentation links and Git
+whitespace checks passed.
+
+The enquiry tests use disposable SQLite. This finalization adds no live SQL
+Server or screen-reader verification. The existing Contact endpoint still
+accepts repeated valid posts and lacks dedicated throttling and spam screening.
+
+## 2026-12-07 — Phase 5 Contact Page Experience
+
+Started from a clean working tree on `feature/website-redesign` at `9c1332f`
+(`feat: redesign nearby attractions and enhance travel information`). The
+brief's Phase 5 is the Contact redesign in item 4 of the roadmap's incremental
+redesign. The old hero used a solid near-black `#050704` background, and a
+negative 96px margin pulled the cards and form over it.
+
+Replaced that layout with a compact ivory introduction, a 40/60 desktop split
+and contact details first on phones. Reused the published telephone, email,
+address and Facebook destination. A separate location panel uses the
+owner-confirmed address from Nearby Attractions, plus its existing optional map
+location and Place ID settings. The direct link passes those values as the
+destination. Google Maps can use the visitor's location or ask for an origin.
+[Google Maps directions parameters](https://developers.google.com/maps/documentation/urls/get-started#directions)
+
+The form retains required name, email and message, optional phone, and the same
+DataAnnotations rules and field lengths. Added linked field errors, bilingual
+client and server feedback, autocomplete, and receipt text that acknowledges an
+enquiry. The antiforgery-protected POST still saves the enquiry and redirects.
+Validation failures retain the entered values, and an explicit language query
+carries through the POST and redirect. The shared footer's mobile grid now
+allows long navigation labels to wrap at enlarged text sizes.
+
+**Submission audit.** Redirecting after a successful POST prevents a normal
+refresh from resubmitting. Separate or simultaneous valid POSTs can still create
+duplicate records. Contact has no dedicated rate limit, spam screening or
+idempotency mechanism. Persistence failures still follow the application's
+general error path. The roadmap tracks the safeguards separately.
+
+**Verification.** The solution and both standalone .NET harnesses built with zero
+warnings and errors using `--no-restore -m:1 -v:minimal -p:OutputPath=bin/ContactVerification/`.
+All **85 checks** passed (14 Availability, 37 GalleryUpload and public MVC, 34
+JavaScript). The Contact tests exercise the real MVC GET and POST with disposable
+SQLite, reject missing antiforgery, verify retained values and bilingual
+errors, save with phone omitted, follow the receipt redirect, and confirm the
+configured Maps destination and refresh behavior.
+
+The database-free preview rendered BG and EN at 320, 375, 390, 768, 1024 and
+1440 CSS pixels in headless Chrome. Checked keyboard order and focus, map-link
+activation, reduced motion, field validation, 200% root text at 320px with long
+content, empty gallery and failed room-image states, and calendar recovery
+offline. Input outlines against the ivory fill measured 3.28:1, and muted
+introductory text against the page measured 8.51:1. Captured 390px Bulgarian and
+1440px English screenshots with system fallback fonts. Live Maps routing,
+browser zoom controls, physical-device and screen-reader testing, and live SQL
+Server persistence were outside this verification. The owner approved the
+Contact page on 8 December.
+
 ## 2026-12-07 — Finalize approved Nearby Attractions
 
 The owner reported completing the visual review and approved the final BG/EN page. The approved scope includes six photography-led cards, a one-column mobile and two-column desktop grid, grouped Lovech sightseeing, directions from the guest house and credited photographs. Lovech displays 58 km and approximately 55 minutes. Krushuna displays 92 km and approximately 95 minutes. The two travel rows omit their parking descriptions.
