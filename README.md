@@ -16,7 +16,9 @@ booking service. No guest database, admin account, or runtime uploads are includ
 - Whole-property availability with in-place month navigation using AJAX.
 - Admin login with hashed passwords, cookie authentication, login rate limiting,
   failed-attempt lockout, and antiforgery-protected form submissions.
-- Admin management of rooms, gallery images, contact messages, and blocked dates.
+- Bulgarian-default admin interface with an independent, persistent BG/EN selector.
+  See the [admin localization guide](ARCHITECTURE.md#administration-localization-phase-03).
+- Admin management of rooms, gallery images, enquiries, and blocked dates.
 - Batch uploads for room and property galleries: up to 20 photos, 5 MB each.
 - Numbered photo ordering for both galleries; room-card covers are selected separately.
 - Editable English room names, descriptions, and photo captions alongside the original content.

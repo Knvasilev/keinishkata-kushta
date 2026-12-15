@@ -7,12 +7,12 @@
     {
         <input type="hidden" name="roomId" value="@Model.RoomId" />
     }
-    <label for="photo-position-@Model.Id" class="form-label small">Position</label>
+    <label for="photo-position-@Model.Id" class="form-label small">@AdminText.Get("PhotoPosition")</label>
     <div class="input-group input-group-sm">
         <input id="photo-position-@Model.Id" name="position" type="number" class="form-control"
                value="@Model.Position" min="1" max="@Model.Total" step="1" required
-               aria-label="Position for photo @Model.Id" />
+               aria-label="@AdminText.Get("PhotoPositionLabel", Model.Id)" />
         <span class="input-group-text">/ @Model.Total</span>
-        <button type="submit" class="btn btn-outline-secondary" disabled="@(Model.Total < 2)">Move</button>
+        <button type="submit" class="btn btn-outline-secondary" disabled="@(Model.Total < 2)">@AdminText.Get("MovePhoto")</button>
     </div>
 </form>

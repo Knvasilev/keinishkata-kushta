@@ -3,6 +3,7 @@
     const editor = document.querySelector('[data-caption-editor]');
     if (!editor) return;
     const rows = Array.from(editor.querySelectorAll('[data-caption-row]'));
+    const messages = editor.dataset;
     const status = editor.querySelector('[data-caption-status]');
     const replace = editor.querySelector('[data-caption-replace]');
     const fields = Array.from(editor.querySelectorAll('[data-caption-field]'));
@@ -19,7 +20,7 @@
     editor.querySelectorAll('[data-caption-selection]').forEach(item => { item.hidden = false; });
     const announceSelection = () => {
         const count = rows.filter(row => row.querySelector('[data-caption-select]').checked).length;
-        status.textContent = `${count} photo(s) selected. Caption changes still need Save all changes.`;
+        status.textContent = messages.selected.replace('{0}', count);
     };
     editor.querySelector('[data-caption-select-all]').addEventListener('click', () => {
         rows.forEach(row => { row.querySelector('[data-caption-select]').checked = true; });
@@ -32,7 +33,7 @@
     rows.forEach(row => {
         row.querySelector('[data-caption-select]').addEventListener('change', announceSelection);
         row.querySelectorAll('[data-caption-field]').forEach(field => field.addEventListener('input', () => {
-            status.textContent = 'Unsaved caption changes. Choose Save all changes when ready.';
+            status.textContent = messages.unsaved;
         }));
     });
     editor.querySelector('[data-caption-language]').addEventListener('change', () => { replace.checked = false; });
@@ -41,7 +42,7 @@
         const value = editor.querySelector('[data-caption-value]').value.trim();
         const language = editor.querySelector('[data-caption-language]').value;
         if (!selected.length || !value || value.length > 500) {
-            status.textContent = 'Select at least one photo and enter a caption of 1–500 characters.';
+            status.textContent = messages.applyInvalid;
             return;
         }
         let applied = 0;
@@ -51,6 +52,6 @@
             if (field.value !== value) { field.value = value; applied++; }
         });
         replace.checked = false;
-        status.textContent = `Applied to ${applied} photo(s). Other values kept. Review and choose Save all changes.`;
+        status.textContent = messages.applied.replace('{0}', applied);
     });
 })();

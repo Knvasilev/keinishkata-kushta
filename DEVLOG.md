@@ -1,5 +1,54 @@
 # Development log
 
+## 2026-12-08 — Phase 03 bilingual administration
+
+Started from a clean working tree on `feature/website-redesign` at
+`0a71e89`. Audited the .NET 8 MVC routes and authentication, the
+admin Razor views and JavaScript, the public query/cookie language
+mechanism, the public calendar and admin availability forms, and the
+enquiry timestamp writers and SQL mapping. The baseline solution and both
+standalone harness builds passed. Availability **14/14**, GalleryUpload
+and MVC **37/37**, and Node **34/34** passed before edits.
+
+Introduced admin-only `bg-BG` and `en-GB` request localization with a
+365-day preference cookie and an antiforgery-protected language form.
+Localized the dashboard and navigation, login/setup/access-denied and
+logout, room list and forms, both galleries and their upload/order/cover/
+caption/delete actions, the inquiry list/details/delete, and availability
+list/history/create/edit/delete. Reused the existing vendored validation
+scripts with the required jQuery dependency. Room price binding and date
+inputs use invariant form representations, while lists use localized
+display formats. The public month grid and its fetch/navigation behavior
+retain their own language selection. Admin availability has no month
+grid or AJAX calendar endpoint.
+
+Inquiry creation has used UTC since the initial repository version.
+`datetime2` stores the UTC clock value without `DateTime.Kind`. The two
+admin inquiry views now convert that value to `Europe/Sofia` and format it
+in the selected interface culture. Sorting and storage use the original
+UTC values. Historical values written outside the application remain
+unverified.
+
+Verification used the single-worker solution and harness builds with
+`--no-restore -m:1 -v:minimal`, direct execution of both built harness
+DLLs, and `node --test tests/*.test.cjs`. Builds completed with zero
+warnings or errors. Availability **14/14**, GalleryUpload and MVC
+**41/41**, and JavaScript **35/35** passed. The added in-process
+MVC checks use disposable SQLite, the real Razor views and controllers,
+and test authentication. They cover independent cookies, path-base
+redirects, antiforgery, room decimal inputs, gallery captions,
+availability overlap feedback, and inquiry display/deletion. Separate
+assertions cover Sofia winter and summer offsets and both daylight-saving
+transitions. Resource key and placeholder parity, local documentation
+links, and Git whitespace checks passed.
+
+Browser layout, browser-controlled inputs and dialogs, deployment time-zone
+data, and real SQL Server availability writes/concurrency remain for manual
+review. See [the admin localization guide](ARCHITECTURE.md#administration-localization-phase-03).
+Production startup, migrations and seeding were never invoked. No dependencies
+or migrations were added. The branch and HEAD were kept in place for owner
+review, with an empty staging area and no push, merge, or PR update.
+
 ## 2026-12-08 — Finalize approved Contact page
 
 The owner reported completing all 11 manual Contact page checks and passing all

@@ -16,6 +16,10 @@ using Microsoft.Extensions.Logging.Abstractions;
 
 var tests = new (string Name, Func<Task> Run)[]
 {
+    ("Admin culture defaults, persists independently, and enforces safe preference changes", AdminLocalizationChecks.Preferences),
+    ("Admin pages, room prices, gallery captions and validation render in Bulgarian and English", AdminLocalizationChecks.PagesAndForms),
+    ("Admin availability and inquiries use localized dates, feedback and secure mutations", AdminLocalizationChecks.AvailabilityAndInquiries),
+    ("Sofia inquiry times preserve UTC instants in winter, summer and across both DST transitions", AdminLocalizationChecks.SofiaTransitions),
     ("Contact validates, saves and redirects through MVC with bilingual feedback", ContactPageChecks.Submission),
     ("Contact directions use the verified or configured property location as the destination", ContactPageChecks.Directions),
     ("Nearby places render in order with bilingual stops, maps and verified travel details", NearbyPlacesChecks.FeaturedPages),

@@ -4,13 +4,13 @@ namespace KeinishkataKushta.Web.Areas.Admin.Models;
 
 public class AdminLoginViewModel
 {
-    [Required(ErrorMessage = "Въведете потребителско име.")]
-    [Display(Name = "Потребител")]
+    [Required(ErrorMessage = "UsernameRequired")]
+    [Display(Name = "Username")]
     public string Username { get; set; } = string.Empty;
 
-    [Required(ErrorMessage = "Въведете парола.")]
+    [Required(ErrorMessage = "PasswordRequired")]
     [DataType(DataType.Password)]
-    [Display(Name = "Парола")]
+    [Display(Name = "Password")]
     public string Password { get; set; } = string.Empty;
 
     public string? ReturnUrl { get; set; }

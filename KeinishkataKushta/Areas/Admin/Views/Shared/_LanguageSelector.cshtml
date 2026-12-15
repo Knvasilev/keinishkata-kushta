@@ -1,0 +1,18 @@
+@using System.Globalization
+@using Microsoft.AspNetCore.Http.Extensions
+@{
+    var returnUrl = ViewData["AdminLanguageReturnUrl"] as string ?? Context.Request.GetEncodedPathAndQuery();
+    var english = CultureInfo.CurrentUICulture.Name == AdminLocalization.English;
+}
+<form asp-area="Admin" asp-controller="Language" asp-action="Set" method="post">
+    <input type="hidden" name="returnUrl" value="@returnUrl" />
+    <fieldset class="btn-group btn-group-sm">
+        <legend class="visually-hidden">@AdminText.Get("AdminLanguage")</legend>
+        <button type="submit" name="culture" value="@AdminLocalization.Bulgarian"
+                class="btn @(english ? "btn-outline-light" : "btn-light")" aria-pressed="@(!english ? "true" : "false")"
+                aria-label="@AdminText.Get("SwitchToBg")">BG</button>
+        <button type="submit" name="culture" value="@AdminLocalization.English"
+                class="btn @(english ? "btn-light" : "btn-outline-light")" aria-pressed="@(english ? "true" : "false")"
+                aria-label="@AdminText.Get("SwitchToEn")">EN</button>
+    </fieldset>
+</form>

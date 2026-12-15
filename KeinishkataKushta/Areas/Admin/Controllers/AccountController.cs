@@ -112,7 +112,7 @@ public class AccountController : Controller
 
         if (admin == null || !admin.IsActive || admin.LockoutEndUtc > DateTime.UtcNow)
         {
-            ModelState.AddModelError(string.Empty, "Невалидно потребителско име или парола.");
+            ModelState.AddModelError(string.Empty, AdminText.Get("InvalidCredentials"));
             return View(model);
         }
 
@@ -128,7 +128,7 @@ public class AccountController : Controller
             }
 
             await _db.SaveChangesAsync();
-            ModelState.AddModelError(string.Empty, "Невалидно потребителско име или парола.");
+            ModelState.AddModelError(string.Empty, AdminText.Get("InvalidCredentials"));
             return View(model);
         }
 
@@ -197,7 +197,7 @@ public class AccountController : Controller
 
         if (!strongPassword)
         {
-            ModelState.AddModelError(nameof(model.Password), "Паролата трябва да съдържа главна, малка буква, цифра и специален знак.");
+            ModelState.AddModelError(nameof(model.Password), AdminText.Get("PasswordStrength"));
         }
     }
 }

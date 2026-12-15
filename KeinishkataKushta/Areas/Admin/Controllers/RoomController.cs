@@ -51,7 +51,7 @@ namespace KeinishkataKushta.Web.Areas.Admin.Controllers
             var slugExists = await _db.Rooms.AnyAsync(r => r.Slug == slug);
             if (slugExists)
             {
-                ModelState.AddModelError(nameof(model.Slug), "This slug is already used. Please choose a different one.");
+                ModelState.AddModelError(nameof(model.Slug), AdminText.Get("RoomSlugConflict"));
                 return View(model);
             }
 
@@ -115,7 +115,7 @@ namespace KeinishkataKushta.Web.Areas.Admin.Controllers
             var slugExists = await _db.Rooms.AnyAsync(r => r.Id != model.Id && r.Slug == slug);
             if (slugExists)
             {
-                ModelState.AddModelError(nameof(model.Slug), "This slug is already used. Please choose a different one.");
+                ModelState.AddModelError(nameof(model.Slug), AdminText.Get("RoomSlugConflict"));
                 return View(model);
             }
 

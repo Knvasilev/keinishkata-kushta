@@ -34,7 +34,7 @@ public class AvailabilityController : Controller
         var today = AvailabilityCalendar.Today();
         return View("Form", new AvailabilityFormViewModel
         {
-            Arrival = today, Departure = today.AddDays(1), RoomsUsed = SiteText.T(HttpContext, "WholeHouse")
+            Arrival = today, Departure = today.AddDays(1), RoomsUsed = AdminText.Get("WholeHouse")
         });
     }
 
@@ -55,7 +55,7 @@ public class AvailabilityController : Controller
     {
         if (model.Id < 0) return BadRequest();
         if (model.Arrival.HasValue && model.Departure.HasValue && model.Departure <= model.Arrival)
-            ModelState.AddModelError(nameof(model.Departure), SiteText.T(HttpContext, "AvailabilityInvalidDates"));
+            ModelState.AddModelError(nameof(model.Departure), AdminText.Get("AvailabilityInvalidDates"));
         var version = ParseVersion(model.Version);
         if (model.Id != 0 && version == null) return BadRequest();
         if (!ModelState.IsValid) return View("Form", model);
@@ -71,7 +71,7 @@ public class AvailabilityController : Controller
                 model.Arrival!.Value, model.Departure!.Value, model.Id)))
             {
                 await transaction.RollbackAsync();
-                ModelState.AddModelError(string.Empty, SiteText.T(HttpContext, "AvailabilityConflict"));
+                ModelState.AddModelError(string.Empty, AdminText.Get("AvailabilityConflict"));
                 return View("Form", model);
             }
 
@@ -89,12 +89,12 @@ public class AvailabilityController : Controller
         }
         catch (DbUpdateConcurrencyException)
         {
-            ModelState.AddModelError(string.Empty, SiteText.T(HttpContext, "AvailabilityChanged"));
+            ModelState.AddModelError(string.Empty, AdminText.Get("AvailabilityChanged"));
         }
         catch (Exception ex) when (ex is SqlException { Number: 1205 }
             || ex is DbUpdateException { InnerException: SqlException { Number: 1205 or 547 } })
         {
-            ModelState.AddModelError(string.Empty, SiteText.T(HttpContext, "AvailabilityRetry"));
+            ModelState.AddModelError(string.Empty, AdminText.Get("AvailabilityRetry"));
         }
         _db.ChangeTracker.Clear();
         return View("Form", model);

@@ -36,10 +36,10 @@ namespace KeinishkataKushta.Web.Areas.Admin.Models
         public int Id { get; set; }
         public int? RoomId { get; set; }
 
-        [StringLength(500)]
+        [StringLength(500, ErrorMessage = "CaptionLength")]
         public string? Caption { get; set; }
 
-        [StringLength(500)]
+        [StringLength(500, ErrorMessage = "CaptionLength")]
         public string? CaptionEn { get; set; }
     }
 

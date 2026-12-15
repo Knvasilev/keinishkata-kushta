@@ -12,7 +12,7 @@ Audit date: 2026-11-12. Source baseline: `feature/website-redesign` at `b95618a`
 | `KeinishkataKushta.Data/KeinishkataKushta.Data.csproj` | Entities, `AppDbContext`, migrations, shared date overlap rules; EF Core/SQL Server/Tools 8.0.11. |
 | `tests/Availability.Tests/` | Separate executable .NET 8 Web SDK harness and isolated calendar preview; references Web; not in the solution. |
 | `tests/GalleryUpload.Tests/` | Separate executable harness referencing Web and EF SQLite 8.0.11; not in the solution. |
-| `tests/*.test.cjs` | Two dependency-free Node built-in test-runner files for calendar and gallery JavaScript. |
+| `tests/*.test.cjs` | Dependency-free Node test suites for public interactions and the admin gallery editor. |
 
 Bundled frontend file headers identify Bootstrap 5.1.0, jQuery 3.6.0, jQuery Validation 1.19.5, and Unobtrusive Validation 4.0.0. These are vendored under `wwwroot/lib`, not managed by an npm build pipeline. Public layout requests Playfair Display and Plus Jakarta Sans from Google Fonts with local fallback font stacks. Versions describe checked-in files, not a current vulnerability or support assessment.
 
@@ -37,11 +37,11 @@ Typical request: route -> controller -> EF query/projection -> view model -> Raz
 | `Views/Shared` | `_Layout`, `_RoomCard`, `_ValidationScriptsPartial`, `Error`, plus `_Layout.cshtml.css`. |
 | Razor setup | Public and Admin each have `_ViewImports.cshtml` and `_ViewStart.cshtml`. |
 | Public `Models` | `HomeIndexViewModel`, `RoomCardViewModel`, `RoomDetailsViewModel`/`RoomImageViewModel`, `PropertyGalleryViewModel`/`PropertyGalleryImageViewModel`, `NearbyPlaceViewModel`, `ContactFormViewModel`, `ErrorViewModel`, `AvailabilityViewModel` and `BlockedNights`/`CalendarDay`/`CalendarMonth` records. |
-| Admin controllers | `Account`, `Home`, `Room` (singular), `Gallery`, `ContactMessages`, `Availability`. |
-| Admin views | Account `Login`/`Setup`/`AccessDenied`; Home `Index`; Room `Index`/`Create`/`Edit`/`Delete`; Gallery `Index`/`Property`/`_ImageCaptions`/`_ImagePosition`; ContactMessages `Index`/`Details`; Availability `Index`/`Form`/`Delete`; Shared `_Layout`. |
+| Admin controllers | `Account`, `Home`, `Room` (singular), `Gallery`, `ContactMessages`, `Availability`, `Language`. |
+| Admin views | Account `Login`/`Setup`/`AccessDenied`; Home `Index`; Room `Index`/`Create`/`Edit`/`Delete`/`_Fields`; Gallery `Index`/`Property`/`_CaptionEditor`/`_ImageCaptions`/`_ImagePosition`; ContactMessages `Index`/`Details`; Availability `Index`/`Form`/`Delete`; Shared `_Layout`, `_LanguageSelector` and `_AdminValidationScripts`. |
 | Admin `Models` | `AdminLoginViewModel`, `AdminSetupViewModel`, `RoomFormViewModel`, `RoomListItemViewModel`, `AvailabilityFormViewModel`, `GalleryUploadViewModel`, `GalleryIndexViewModel` and image list/position/caption models; `PropertyGalleryViewModels.cs` holds property index/upload models. |
 | `Infrastructure` | `SiteText` (BG/EN dictionary and language selection), `SiteContact` (public contact/social/map constants), `CurrencyText` (display formatting), `AvailabilityCalendar` (Sofia-local date and calendar construction), `AdminAccountSeeder`. |
-| Static CSS/JS | `site.css` and `site.js`; `availability.css` and `availability.js`; `admin.css`. |
+| Static CSS/JS | `site.css` and `site.js`; `availability.css` and `availability.js`; `admin.css`, `admin.js` and `admin-gallery-captions.js`. |
 | Assets | `images/branding/keinishkata-logo.png`, `hero-clean.png`, `hero-image.png`; `images/social/facebook.svg`, `instagram.svg`, `LICENSE.txt`; `favicon.ico`; licensed libraries under `wwwroot/lib`. |
 | Runtime storage | Generated files under `wwwroot/uploads/rooms/{roomId}/{fileName}` and `wwwroot/uploads/property/{fileName}`; ignored by Git. No upload content or live database inventory was audited. |
 | Configuration/tooling | `Program.cs`, safe `appsettings.example.json`, `Properties/launchSettings.json`, solution/project files, `.gitignore`, `.gitattributes`; local `.vs`/`.codex-build` are tooling/build artifacts. No checked-in CI workflow was found under `.github`. |
@@ -70,13 +70,86 @@ All content controllers require `AdminOnly`; mutation endpoints use POST and ant
 | --- | --- |
 | Account `/Admin/Account` | Login, logout POST, access-denied page; password hash verification/rehash; inactive-account check; five failed attempts trigger 15-minute lockout. Login/setup POST limit: ten requests per remote IP per minute. |
 | Account `/Admin/Setup` | Initial account creation only in Development, from loopback, when no admin exists; username rules and password length/complexity/confirmation validation. |
-| Home `/Admin` | Static dashboard confirming area routing; no operational metrics. |
+| Home `/Admin` | Localized dashboard entry point. |
+| Language `/Admin/Language/Set` | Antiforgery-protected POST for the persistent admin display preference. |
 | Room `/Admin/Room` | List, create, edit, publish/unpublish, delete with confirmation; bilingual name/description, capacity, euro price, editable unique slug. Slug normalization trims, lowercases and joins spaces; no general transliteration. |
 | Gallery `/Admin/Gallery?roomId=...` and `/Admin/Gallery/Property` | Separate room/property lists; batch uploads (1-20 JPG/JPEG/PNG/WebP files, each 1 byte-5 MB, request/form limits 105 MiB); GUID filenames; shared bilingual batch captions; existing-caption editing; numeric positions; room cover selection; deletion. Failed batch copy/database save attempts clean up newly written files. |
-| ContactMessages `/Admin/ContactMessages` | Newest-first list, details, mailto link, deletion with browser confirmation. `IsProcessed` badges exist, but there is no action to mark a message processed or reply within the app. |
+| ContactMessages `/Admin/ContactMessages` | Newest-first list, Sofia-local timestamps, details, mailto link, deletion with browser confirmation. `IsProcessed` badges exist, but there is no action to mark a message processed or reply within the app. |
 | Availability `/Admin/Availability` | Upcoming/current entries or `history=true` showing all entries; create/edit/save/delete reservations or maintenance, private rooms-used/notes; exclusive departure validation, serializable overlap check, SQL deadlock/constraint feedback, row-version checks for stale edits/deletes. |
 
 Authentication uses a custom `AdminUser` entity and ASP.NET password hasher, not the full Identity account-management UI. Cookie is HttpOnly, Secure Always, SameSite Strict, with 30-minute sliding expiry. No password-reset/change UI, account management UI, MFA, payment, guest account, booking engine, or platform synchronization was found.
+
+### Administration localization (Phase 03)
+
+The 8 December 2026 audit started from a clean `feature/website-redesign` at
+`0a71e89`. The app targets .NET 8 and uses MVC Area metadata for admin,
+including the attribute-routed setup page. The admin interface used a mix of
+English literals, Bulgarian account text, and public `SiteText` calls for
+availability. There was no request localization middleware or `.resx` convention.
+The public site resolves `lang`, then `kk_lang`, through `SiteText`. Its month
+grid uses `bg-BG` and `en-GB`, while its euro display uses `en-IE` for English
+number formatting. The admin adopts the calendar's `en-GB` convention.
+
+- **Preference.** Use **BG** or **EN** in the admin header, including on login,
+  setup and access-denied pages. `POST /Admin/Language/Set` validates
+  antiforgery and accepts only `bg-BG` and `en-GB`. Bulgarian is the fallback
+  for missing and unsupported values. The host-only
+  `.Keinishkata.AdminCulture` cookie is Secure, HttpOnly, SameSite=Lax, and
+  persists for 365 days. Its path covers the application's path base so
+  case-insensitive Admin routes work consistently. Switching redirects to an
+  admin URL inside that path base and retains the query, for example
+  `history=true`. Invalid destinations go to the dashboard. The anonymous
+  endpoint writes only the language preference. Protected actions still
+  require the existing admin role.
+- **Request scope.** After routing and before rate limiting, authentication,
+  authorization and MVC, `Areas/Admin/AdminLocalization.cs` uses ASP.NET
+  request localization on endpoints in the Admin Area. Unmatched `/Admin`
+  URLs also get localized status responses. Both formatting and UI cultures
+  come from the admin cookie. Public parameters, preferences and browser
+  languages never participate in that decision. The public pipeline keeps
+  its existing `SiteText` behavior.
+- **Resources.** Add each UI key to `Areas/Admin/AdminText.resx` (neutral
+  Bulgarian) and `AdminText.en-GB.resx`. Use `AdminText.Get` for Razor and
+  controller text and argument placeholders for whole sentences. Admin
+  model display names and explicit validation messages use the same keys
+  through MVC DataAnnotations localization. Keep binders and client rules
+  tied to the same field names. Pass JavaScript text through Razor-encoded
+  data attributes and use `textContent` for output. Keep stored content,
+  field names, enum values, routes and technical logs outside the resources.
+- **Calendar and forms.** Admin manages current/upcoming and historical
+  entries through MVC lists and native date controls. Those controls post
+  ISO date-only values. The default room-use description for new forms
+  follows the admin language. Previously saved descriptions display as
+  entered. Availability uses Sofia-local calendar dates and
+  retains the exclusive departure day, overlap checks and row versions.
+  The public month grid is first-party Razor plus `availability.js`, with
+  no third-party calendar library. Its month names, weekdays, Today,
+  navigation, statuses and fetch feedback still follow the public language.
+  Prices use HTML number inputs and MVC's invariant form field marker.
+  The range limits are invariant, and the admin lists format amounts using
+  the current culture. The existing vendored jQuery validation scripts
+  receive translated messages from MVC.
+- **Inquiries.** The original Contact implementation and the current
+  `HomeController.Contact` write `DateTime.UtcNow`, as does the entity
+  initializer. SQL Server maps the column to `datetime2` with no default
+  or converter. Since it drops `DateTime.Kind`, a value read as
+  `Unspecified` from this column represents the stored UTC clock value.
+  Both views convert that value to `Europe/Sofia` with `TimeZoneInfo` at
+  render time, and emit the offset in the HTML `time` attribute. The
+  visible format follows the admin culture. Values written outside the
+  application could not be verified. No stored data was inspected.
+- **Owner review.** On disposable development data, check both languages
+  at 320, 375, 768, 1024 and 1440 CSS pixels, keyboard focus, 200% zoom,
+  400% reflow, and reduced motion. Check new and retained cookies in a real
+  browser, login/logout and access-denied redirects, room decimal entry
+  with the browser's locale, photo upload/reorder/cover/captions and
+  delete confirmations, and long or empty content with missing images.
+  Check availability creation, editing and deletion against disposable
+  SQL Server and the public calendar's offline retry and native links.
+  The browser controls the date picker, file picker, confirmation button
+  labels and unsaved-page warning. Switching reloads the destination.
+  The gallery retains its native warning before navigating away from
+  unsaved captions. See [DEVLOG](DEVLOG.md) for executed checks.
 
 ## Data model and migration history
 

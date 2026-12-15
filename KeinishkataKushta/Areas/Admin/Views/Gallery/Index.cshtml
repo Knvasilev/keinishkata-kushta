@@ -1,20 +1,24 @@
 @model KeinishkataKushta.Web.Areas.Admin.Models.GalleryIndexViewModel
 
 @{
-	ViewData["Title"] = "Gallery";
+	ViewData["Title"] = AdminText.Get("RoomGalleryTitle", Model.RoomName);
+    if (HttpMethods.IsPost(Context.Request.Method))
+    {
+        ViewData["AdminLanguageReturnUrl"] = Url.Action("Index", new { roomId = Model.RoomId });
+    }
     ViewData["CaptionRoomId"] = Model.RoomId;
 }
 
-<h1>Gallery for: @Model.RoomName</h1>
+<h1 class="text-break">@ViewData["Title"]</h1>
 
 @if (TempData["Err"] != null)
 {
-	<div class="alert alert-danger">@TempData["Err"]</div>
+	<div class="alert alert-danger" role="alert">@TempData["Err"]</div>
 }
 
 @if (TempData["Ok"] != null)
 {
-	<div class="alert alert-success">@TempData["Ok"]</div>
+	<div class="alert alert-success" role="status">@TempData["Ok"]</div>
 }
 
 
@@ -24,35 +28,35 @@
 
 	<div class="form-check mb-3">
 		<input class="form-check-input" asp-for="Upload.IsCover" type="checkbox" />
-		<label class="form-check-label" asp-for="Upload.IsCover">Use first photo as cover</label>
+		<label class="form-check-label" asp-for="Upload.IsCover">@AdminText.Get("UseFirstAsCover")</label>
 	</div>
 
 	<div class="mb-3">
-		<label asp-for="Upload.Files" class="form-label">Photos</label>
+		<label asp-for="Upload.Files" class="form-label">@AdminText.Get("Photos")</label>
 		<input asp-for="Upload.Files" type="file" class="form-control" multiple required
 			   accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" />
-		<div class="form-text">Up to 20 photos. JPG, PNG, or WEBP. Maximum size: 5 MB each.</div>
+		<div class="form-text">@AdminText.Get("UploadHelp")</div>
 	</div>
 
 	<div class="mb-3">
-		<label asp-for="Upload.Caption" class="form-label">Caption (Bulgarian, optional)</label>
-		<input asp-for="Upload.Caption" class="form-control" />
+		<label asp-for="Upload.Caption" class="form-label">@AdminText.Get("OptionalCaptionBg")</label>
+		<input asp-for="Upload.Caption" class="form-control" maxlength="500" />
 	</div>
 
 	<div class="mb-3">
-		<label asp-for="Upload.CaptionEn" class="form-label">Caption (English, optional)</label>
+		<label asp-for="Upload.CaptionEn" class="form-label">@AdminText.Get("OptionalCaptionEn")</label>
 		<input asp-for="Upload.CaptionEn" class="form-control" maxlength="500" />
 	</div>
 
-	<button class="btn btn-primary" type="submit">Upload photos</button>
-	<a class="btn btn-secondary" asp-area="Admin" asp-controller="Room" asp-action="Index">Back to Rooms</a>
+	<button class="btn btn-primary" type="submit">@AdminText.Get("UploadPhotos")</button>
+	<a class="btn btn-secondary" asp-area="Admin" asp-controller="Room" asp-action="Index">@AdminText.Get("BackToRooms")</a>
 </form>
 
 <hr />
 
 @if (Model.Images.Count == 0)
 {
-	<p>No images yet.</p>
+	<p>@AdminText.Get("GalleryEmpty")</p>
 }
 else
 {

@@ -5,7 +5,12 @@ const { join } = require('node:path');
 const { runInNewContext } = require('node:vm');
 const source = readFileSync(join(__dirname, '../KeinishkataKushta/wwwroot/js/admin-gallery-captions.js'), 'utf8');
 
-function setup() {
+function setup(messages = {
+    selected: "Selected: {0}",
+    unsaved: "Unsaved caption changes",
+    applyInvalid: "Invalid caption",
+    applied: "Updated: {0}"
+}) {
     function element(value = '') {
         return { value, checked: false, hidden: true, textContent: '', handlers: {},
             addEventListener(name, handler) { this.handlers[name] = handler; },
@@ -23,6 +28,7 @@ function setup() {
     controls['#caption-batch'] = element();
     const window = element();
     const editor = {
+        dataset: messages,
         querySelector(selector) { return controls[selector]; },
         querySelectorAll(selector) {
             return selector === '[data-caption-row]' ? rows : selector === '[data-caption-field]'
@@ -80,4 +86,23 @@ test('Applied fields remain independently editable and unsaved navigation warns 
     ui.window.fire('beforeunload', event); assert.equal(event.prevented, true);
     event.prevented = false; ui.form.fire('submit');
     ui.window.fire('beforeunload', event); assert.equal(event.prevented, false);
+});
+
+test('Caption feedback uses the localized strings supplied with the editor', () => {
+    const ui = setup({
+        selected: 'Избрани снимки: {0}.',
+        unsaved: 'Има незапазени надписи.',
+        applyInvalid: 'Изберете снимка и въведете надпис.',
+        applied: 'Снимки с променен надпис: {0}.'
+    });
+    ui.control('apply').fire();
+    assert.equal(ui.control('status').textContent, 'Изберете снимка и въведете надпис.');
+    ui.control('select-all').fire();
+    assert.equal(ui.control('status').textContent, 'Избрани снимки: 3.');
+    ui.control('language').value = 'CaptionEn';
+    ui.control('value').value = 'Courtyard';
+    ui.control('apply').fire();
+    assert.equal(ui.control('status').textContent, 'Снимки с променен надпис: 2.');
+    ui.rows[0].fields.CaptionEn.fire('input');
+    assert.equal(ui.control('status').textContent, 'Има незапазени надписи.');
 });

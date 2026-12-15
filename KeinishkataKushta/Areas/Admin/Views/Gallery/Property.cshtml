@@ -1,27 +1,31 @@
 @model KeinishkataKushta.Web.Areas.Admin.Models.PropertyGalleryIndexViewModel
 
 @{
-    ViewData["Title"] = "House & Grounds Gallery";
+    ViewData["Title"] = AdminText.Get("PropertyGalleryTitle");
+    if (HttpMethods.IsPost(Context.Request.Method))
+    {
+        ViewData["AdminLanguageReturnUrl"] = Url.Action("Property");
+    }
 }
 
 <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
     <div>
-        <h1 class="mb-1">House &amp; Grounds Gallery</h1>
-        <p class="text-muted mb-0">Courtyard, tavern, barbecue, exterior, and other shared spaces.</p>
+        <h1 class="mb-1">@AdminText.Get("PropertyGalleryTitle")</h1>
+        <p class="text-muted mb-0">@AdminText.Get("PropertyGalleryIntro")</p>
     </div>
-    <a class="btn btn-outline-secondary" asp-area="" asp-controller="Gallery" asp-action="Index" target="_blank">
-        View public gallery
+    <a class="btn btn-outline-secondary" asp-area="" asp-controller="Gallery" asp-action="Index" target="_blank" rel="noopener" aria-label="@AdminText.Get("PublicGalleryNewTab")">
+        @AdminText.Get("PublicGallery")
     </a>
 </div>
 
 @if (TempData["Err"] != null)
 {
-    <div class="alert alert-danger">@TempData["Err"]</div>
+    <div class="alert alert-danger" role="alert">@TempData["Err"]</div>
 }
 
 @if (TempData["Ok"] != null)
 {
-    <div class="alert alert-success">@TempData["Ok"]</div>
+    <div class="alert alert-success" role="status">@TempData["Ok"]</div>
 }
 
 <form asp-area="Admin"
@@ -34,34 +38,34 @@
 
     <div class="row g-3 align-items-end">
         <div class="col-lg-4">
-            <label asp-for="Upload.Files" class="form-label">Photos</label>
+            <label asp-for="Upload.Files" class="form-label">@AdminText.Get("Photos")</label>
             <input asp-for="Upload.Files"
                    type="file"
                    multiple
                    required
                    accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp"
                    class="form-control" />
-            <div class="form-text">Up to 20 photos. JPG, PNG, or WEBP. Maximum size: 5 MB each.</div>
+            <div class="form-text">@AdminText.Get("UploadHelp")</div>
         </div>
         <div class="col-lg-3">
-            <label asp-for="Upload.Caption" class="form-label">Caption (Bulgarian, optional)</label>
+            <label asp-for="Upload.Caption" class="form-label">@AdminText.Get("OptionalCaptionBg")</label>
             <input asp-for="Upload.Caption"
                    class="form-control"
-                   placeholder="Двор / Courtyard" />
+                   maxlength="500" placeholder="@AdminText.Get("CourtyardExample")" />
         </div>
         <div class="col-lg-3">
-            <label asp-for="Upload.CaptionEn" class="form-label">Caption (English, optional)</label>
-            <input asp-for="Upload.CaptionEn" class="form-control" maxlength="500" placeholder="Tavern &amp; Kitchen" />
+            <label asp-for="Upload.CaptionEn" class="form-label">@AdminText.Get("OptionalCaptionEn")</label>
+            <input asp-for="Upload.CaptionEn" class="form-control" maxlength="500" placeholder="@AdminText.Get("TavernExample")" />
         </div>
         <div class="col-lg-2 d-grid">
-            <button class="btn btn-primary" type="submit">Upload photos</button>
+            <button class="btn btn-primary" type="submit">@AdminText.Get("UploadPhotos")</button>
         </div>
     </div>
 </form>
 
 @if (Model.Images.Count == 0)
 {
-    <div class="alert alert-info">No house or grounds photos have been uploaded yet.</div>
+    <div class="alert alert-info">@AdminText.Get("GalleryEmpty")</div>
 }
 else
 {

@@ -1,11 +1,13 @@
 ﻿@model KeinishkataKushta.Data.Entities.Room
+@{
+    ViewData["Title"] = AdminText.Get("DeleteRoom");
+}
 
-<h1>Delete Room</h1>
+<h1>@ViewData["Title"]</h1>
+<p>@AdminText.Get("DeleteRoomConfirm", Model.Name)</p>
 
-<p>Are you sure you want to delete <strong>@Model.Name</strong>?</p>
-
-<form asp-area="Admin" asp-controller="Room" asp-action="Delete" method="post">
+<form asp-action="Delete" method="post" class="d-flex flex-wrap gap-2">
     <input type="hidden" asp-for="Id" />
-    <button type="submit">Yes, delete</button>
-    <a asp-area="Admin" asp-controller="Room" asp-action="Index">Cancel</a>
+    <button type="submit" class="btn btn-danger">@AdminText.Get("Delete")</button>
+    <a asp-action="Index" class="btn btn-outline-secondary">@AdminText.Get("Cancel")</a>
 </form>

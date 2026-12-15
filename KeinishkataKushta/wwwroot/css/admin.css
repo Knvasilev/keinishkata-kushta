@@ -34,3 +34,7 @@ body {
   height: 210px;
   object-fit: cover;
 }
+
+.validation-summary-valid {
+  display: none;
+}
