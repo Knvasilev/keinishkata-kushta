@@ -16,7 +16,7 @@ Audit date: 2026-11-12. Source baseline: `feature/website-redesign` at `b95618a`
 
 The EF Core SQL Server provider resolves `Microsoft.Data.SqlClient` 6.1.8 transitively. Use `dotnet-ef` 10.0.16 for manual development migration commands. Production SQL Server connectivity and certificate validation require staging verification.
 
-Bundled frontend file headers identify Bootstrap 5.1.0, jQuery 3.6.0, jQuery Validation 1.19.5, and Unobtrusive Validation 4.0.0. These are vendored under `wwwroot/lib`, not managed by an npm build pipeline. Public layout requests Playfair Display and Plus Jakarta Sans from Google Fonts with local fallback font stacks. Versions describe checked-in files, not a current vulnerability or support assessment.
+Bundled frontend file headers identify Bootstrap 5.1.0, jQuery 3.6.0, jQuery Validation 1.22.1, and Unobtrusive Validation 4.0.0. These assets live under `wwwroot/lib`. Public layout requests Playfair Display and Plus Jakarta Sans from Google Fonts with local fallback font stacks.
 
 ## Request and startup flow
 

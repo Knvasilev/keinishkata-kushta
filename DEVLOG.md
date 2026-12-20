@@ -26,6 +26,28 @@ resolved NuGet graphs. Real SQL Server staging checks remain open for
 certificate validation, migration discovery, query execution, transactions
 and concurrent availability changes.
 
+Replaced the four vendored jQuery Validation 1.19.5 scripts with their
+official 1.22.1 counterparts. CVE-2025-3573 is fixed from 1.20.0 onward.
+Verified the npm archive against upstream integrity metadata, all four
+scripts against the extracted distribution, and the existing MIT license
+against the package. The package's peer dependency accepts the project's
+jQuery 3.6.0. MVC still loads jQuery, the validator and Unobtrusive
+Validation 4.0.0 in the existing order.
+
+A framework-dependent .NET 10 Release publish passed
+with an external MSBuild exclusion file and a tracked-content preflight.
+The output inventory verified the SQL Server provider, SqlClient, English
+resources and official validator, and found no app settings files, database
+files, uploads or other unexpected static content.
+
+The owner completed manual functional verification of the public website
+and administration panel and confirmed that the tested workflows continued
+to work. The owner accepted Phase 1 (DEP-01 and DEP-02). Production hosting
+and infrastructure verification remain open. The owner still observed the
+admin mobile layout defects (MOB-01 through MOB-04), scheduled for Phase 2.
+All other audit findings remain outside Phase 1. Inquiry email notifications
+and Booking.com synchronization remain deferred.
+
 ## 2026-12-08 — Phase 03 bilingual administration
 
 Started from a clean working tree on `feature/website-redesign` at
