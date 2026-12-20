@@ -1,5 +1,31 @@
 # Development log
 
+## 2026-12-20 — Phase 1 supported runtime and dependency modernization
+
+Started from a clean `feature/website-redesign` at `b76465f`. Updated Web,
+Data and both standalone test harnesses from `net8.0` to .NET 10 LTS. Updated
+EF Core, SQL Server, SQLite and EF Tools from 8.0.11 to 10.0.16. The SQL
+Server provider resolves SqlClient 6.1.8 on its supported 6.1 line, replacing
+5.1.6 without a separate driver reference. The installed SDK was 10.0.403
+and the local ASP.NET Core/.NET runtime was 10.0.14. Release hosts should use
+the latest supported .NET 10 patch. Updated the setup, verification and EF
+tool version instructions.
+
+Debug and Release solution builds and both standalone harness builds passed
+with zero warnings and errors. The availability harness passed **15/15**,
+GalleryUpload and MVC passed **41/41**, and JavaScript passed **35/35**.
+This includes all 90 baseline checks and one new test that generates an
+idempotent SQL Server script from the existing migrations without opening a
+database connection. The existing snapshot, SQL translation, date constraint
+and row-version checks passed. No production C# compatibility edits or
+migration changes were required.
+
+NuGet restore and advisory checks succeeded with authorized network access.
+The advisory query reported no vulnerable packages in the four projects'
+resolved NuGet graphs. Real SQL Server staging checks remain open for
+certificate validation, migration discovery, query execution, transactions
+and concurrent availability changes.
+
 ## 2026-12-08 — Phase 03 bilingual administration
 
 Started from a clean working tree on `feature/website-redesign` at

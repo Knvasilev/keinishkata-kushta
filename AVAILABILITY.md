@@ -39,7 +39,7 @@ dotnet ef database update --project .\KeinishkataKushta.Data\KeinishkataKushta.D
 If `dotnet ef` is not installed:
 
 ```powershell
-dotnet tool install --global dotnet-ef --version 8.0.11
+dotnet tool install --global dotnet-ef --version 10.0.16
 ```
 
 Public calendar: `/Availability`. The header's green action and the footer link

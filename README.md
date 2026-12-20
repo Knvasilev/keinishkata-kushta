@@ -46,8 +46,8 @@ migrations. The web project owns controllers, view models, views, and static ass
 
 ## Stack and Structure
 
-- C# / .NET 8, ASP.NET Core MVC, Razor
-- EF Core 8 with SQL Server / LocalDB
+- C# / .NET 10 LTS, ASP.NET Core MVC, Razor
+- EF Core 10 with SQL Server / LocalDB
 - Bootstrap, CSS, JavaScript; jQuery validation for forms
 - Dependency-free Node.js interaction tests and a .NET console test harness
 
@@ -96,7 +96,7 @@ keinishkata-kushta/
 
 ## Run Locally
 
-Prerequisites: .NET 8 SDK and SQL Server. The simplest setup is Windows with SQL
+Prerequisites: a current .NET 10 SDK and SQL Server. The simplest setup is Windows with SQL
 Server Express LocalDB installed. Node.js with the built-in test runner is needed
 only for the JavaScript tests.
 
@@ -136,9 +136,14 @@ stored in the database; the application does not currently send enquiry emails.
 From the solution folder:
 
 ```powershell
-dotnet run --project .\tests\Availability.Tests\Availability.Tests.csproj
-dotnet run --project .\tests\GalleryUpload.Tests\GalleryUpload.Tests.csproj
-node --test .\tests\availability-navigation.test.cjs .\tests\gallery-interaction.test.cjs
+dotnet restore .\KeinishkataKushta.sln
+dotnet restore .\tests\Availability.Tests\Availability.Tests.csproj
+dotnet restore .\tests\GalleryUpload.Tests\GalleryUpload.Tests.csproj
+dotnet build .\KeinishkataKushta.sln --no-restore -m:1 -v:minimal
+dotnet build .\KeinishkataKushta.sln --no-restore -c Release -m:1 -v:minimal
+dotnet run --project .\tests\Availability.Tests\Availability.Tests.csproj --no-restore
+dotnet run --project .\tests\GalleryUpload.Tests\GalleryUpload.Tests.csproj --no-restore
+node --test tests/*.test.cjs
 ```
 
 The .NET checks cover date boundaries, overlap rules, SQL translation, model and

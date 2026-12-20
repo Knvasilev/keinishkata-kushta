@@ -4,15 +4,17 @@ Audit date: 2026-11-12. Source baseline: `feature/website-redesign` at `b95618a`
 
 ## Solution and dependencies
 
-`KeinishkataKushta.sln` contains two .NET 8 projects with nullable reference types and implicit usings enabled:
+`KeinishkataKushta.sln` contains two .NET 10 LTS projects with nullable reference types and implicit usings enabled:
 
 | Component | Responsibility and dependencies |
 | --- | --- |
-| `KeinishkataKushta/KeinishkataKushta.Web.csproj` | ASP.NET Core MVC/Razor web host; references the Data project; EF Core, SQL Server provider, and EF Tools packages pinned to 8.0.11. |
-| `KeinishkataKushta.Data/KeinishkataKushta.Data.csproj` | Entities, `AppDbContext`, migrations, shared date overlap rules; EF Core/SQL Server/Tools 8.0.11. |
-| `tests/Availability.Tests/` | Separate executable .NET 8 Web SDK harness and isolated calendar preview; references Web; not in the solution. |
-| `tests/GalleryUpload.Tests/` | Separate executable harness referencing Web and EF SQLite 8.0.11; not in the solution. |
+| `KeinishkataKushta/KeinishkataKushta.Web.csproj` | ASP.NET Core MVC/Razor web host; references the Data project; EF Core, SQL Server provider, and EF Tools pinned to 10.0.16. |
+| `KeinishkataKushta.Data/KeinishkataKushta.Data.csproj` | Entities, `AppDbContext`, migrations, shared date overlap rules; EF Core/SQL Server/Tools 10.0.16. |
+| `tests/Availability.Tests/` | Separate .NET 10 Web SDK harness and isolated calendar preview; references Web; not in the solution. |
+| `tests/GalleryUpload.Tests/` | Separate .NET 10 harness referencing Web and EF Core SQLite 10.0.16; not in the solution. |
 | `tests/*.test.cjs` | Dependency-free Node test suites for public interactions and the admin gallery editor. |
+
+The EF Core SQL Server provider resolves `Microsoft.Data.SqlClient` 6.1.8 transitively. Use `dotnet-ef` 10.0.16 for manual development migration commands. Production SQL Server connectivity and certificate validation require staging verification.
 
 Bundled frontend file headers identify Bootstrap 5.1.0, jQuery 3.6.0, jQuery Validation 1.19.5, and Unobtrusive Validation 4.0.0. These are vendored under `wwwroot/lib`, not managed by an npm build pipeline. Public layout requests Playfair Display and Plus Jakarta Sans from Google Fonts with local fallback font stacks. Versions describe checked-in files, not a current vulnerability or support assessment.
 
@@ -82,7 +84,7 @@ Authentication uses a custom `AdminUser` entity and ASP.NET password hasher, not
 ### Administration localization (Phase 03)
 
 The 8 December 2026 audit started from a clean `feature/website-redesign` at
-`0a71e89`. The app targets .NET 8 and uses MVC Area metadata for admin,
+`0a71e89`. At the time the app targeted .NET 8. It uses MVC Area metadata for admin,
 including the attribute-routed setup page. The admin interface used a mix of
 English literals, Bulgarian account text, and public `SiteText` calls for
 availability. There was no request localization middleware or `.resx` convention.
