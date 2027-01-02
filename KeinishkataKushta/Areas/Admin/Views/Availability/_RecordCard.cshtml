@@ -1,0 +1,11 @@
+@using KeinishkataKushta.Data.Entities
+@model AvailabilityBlock
+<li class="admin-record-card" data-record-id="@Model.Id">
+    <h2 class="admin-record-heading"><span class="visually-hidden">@AdminText.Get("AvailabilityRoomsUsed"): </span>@(string.IsNullOrWhiteSpace(Model.RoomsUsed) ? "-" : Model.RoomsUsed)</h2>
+    <dl class="admin-record-fields">
+        <div><dt>@AdminText.Get("AvailabilityArrival")</dt><dd>@Model.Arrival.ToString("d")</dd></div>
+        <div><dt>@AdminText.Get("AvailabilityDeparture")</dt><dd>@Model.Departure.ToString("d")</dd></div>
+        <div class="admin-field-wide"><dt>@AdminText.Get("AvailabilityKind")</dt><dd>@AdminText.Get(Model.Kind == AvailabilityBlockKind.Reservation ? "AvailabilityReservation" : "AvailabilityMaintenance")</dd></div>
+    </dl>
+    <partial name="_RecordActions" model="Model" />
+</li>

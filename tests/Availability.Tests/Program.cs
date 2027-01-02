@@ -8,6 +8,8 @@ using KeinishkataKushta.Web.Areas.Admin.Models;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Infrastructure;
+using Microsoft.EntityFrameworkCore.Migrations;
 using AdminController = KeinishkataKushta.Web.Areas.Admin.Controllers.AvailabilityController;
 
 if (args.Contains("--preview"))
@@ -89,6 +91,15 @@ var tests = new (string Name, Action Run)[]
         Check(sql.Contains("CK_AvailabilityBlocks_Dates") && sql.Contains("CK_AvailabilityBlocks_Kind"));
         Check(sql.Contains("rowversion"));
         Check(db.Database.GetMigrations().Any(migration => migration.EndsWith("_AddPropertyAvailability")));
+    }),
+    ("SQL Server generates an idempotent script for the existing migrations", () =>
+    {
+        var migrations = db.Database.GetMigrations().ToArray();
+        var sql = db.GetService<IMigrator>().GenerateScript(options: MigrationsSqlGenerationOptions.Idempotent);
+        Check(migrations.Length > 0);
+        Check(migrations.All(migration => sql.Contains(migration, StringComparison.Ordinal)));
+        Check(sql.Contains("IF NOT EXISTS", StringComparison.Ordinal));
+        Check(sql.Contains("[__EFMigrationsHistory]", StringComparison.Ordinal));
     }),
     ("Admin writes require authorization, POST, and antiforgery", () =>
     {

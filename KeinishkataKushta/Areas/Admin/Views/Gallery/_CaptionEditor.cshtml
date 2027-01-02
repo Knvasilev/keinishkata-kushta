@@ -1,0 +1,108 @@
+@using KeinishkataKushta.Web.Areas.Admin.Models
+@using System.Globalization
+@model List<GalleryImageListItemViewModel>
+@{
+    var roomId = ViewData["CaptionRoomId"] as int?;
+    var draft = ViewData["CaptionDraft"] as GalleryCaptionBatchViewModel;
+}
+<section data-caption-editor aria-label="@AdminText.Get("PhotoCaptions")"
+         data-selected="@AdminText.Get("CaptionSelected")"
+         data-unsaved="@AdminText.Get("CaptionUnsaved")"
+         data-apply-invalid="@AdminText.Get("CaptionApplyInvalid")"
+         data-applied="@AdminText.Get("CaptionApplied")">
+    <form id="caption-batch" asp-area="Admin" asp-controller="Gallery" asp-action="SaveCaptions" method="post" class="border rounded bg-light p-3 mb-4">
+        @Html.AntiForgeryToken()
+        <input type="hidden" name="RoomId" value="@roomId" />
+        <h2 class="h4">@AdminText.Get("EditCaptions")</h2>
+        <div asp-validation-summary="All" class="text-danger" role="alert"></div>
+        <p>@AdminText.Get("CaptionHelp")</p>
+        <button type="submit" class="btn btn-primary">@AdminText.Get("SaveAll")</button>
+        <p class="small mt-2 mb-0" data-caption-status role="status" aria-live="polite">@AdminText.Get("CaptionSaveReminder")</p>
+        <fieldset data-caption-tools hidden class="mt-3">
+            <legend class="h6">@AdminText.Get("ApplyCaptionLegend")</legend>
+            <div class="row g-2">
+                <div class="col-sm-4">
+                    <label for="apply-language" class="form-label">@AdminText.Get("CaptionLanguage")</label>
+                    <select id="apply-language" class="form-select" data-caption-language>
+                        <option value="Caption">@AdminText.Get("BulgarianLanguage")</option>
+                        <option value="CaptionEn">@AdminText.Get("EnglishLanguage")</option>
+                    </select>
+                </div>
+                <div class="col-sm-8">
+                    <label for="apply-caption" class="form-label">@AdminText.Get("CaptionToApply")</label>
+                    <input id="apply-caption" class="form-control" maxlength="500" data-caption-value />
+                </div>
+            </div>
+            <div class="form-check my-2">
+                <input id="replace-captions" type="checkbox" class="form-check-input" data-caption-replace />
+                <label for="replace-captions" class="form-check-label">@AdminText.Get("ReplaceCaptions")</label>
+            </div>
+            <div class="d-flex flex-wrap gap-2">
+                <button type="button" class="btn btn-outline-secondary" data-caption-select-all>@AdminText.Get("SelectAllPhotos")</button>
+                <button type="button" class="btn btn-outline-secondary" data-caption-select-none>@AdminText.Get("ClearPhotoSelection")</button>
+                <button type="button" class="btn btn-outline-primary" data-caption-apply>@AdminText.Get("ApplyCaption")</button>
+            </div>
+            <p class="small mt-2 mb-0">@AdminText.Get("ApplyCaptionHelp")</p>
+        </fieldset>
+    </form>
+    <div class="row g-4">
+        @for (var index = 0; index < Model.Count; index++)
+        {
+            var image = Model[index];
+            var row = draft?.Rows.FirstOrDefault(item => item.Id == image.Id) ?? new GalleryCaptionRowViewModel
+            {
+                Id = image.Id, Caption = image.Caption, CaptionEn = image.CaptionEn,
+                OriginalCaption = image.Caption, OriginalCaptionEn = image.CaptionEn
+            };
+            var caption = CultureInfo.CurrentUICulture.Name == AdminLocalization.English
+                && !string.IsNullOrWhiteSpace(image.CaptionEn) ? image.CaptionEn : image.Caption;
+            var prefix = $"Rows[{index}]";
+            var source = roomId.HasValue ? $"~/uploads/rooms/{roomId}/{image.FileName}" : $"~/uploads/property/{image.FileName}";
+            <div class="col-md-6 col-lg-4 col-xxl-3" data-caption-row>
+                <div class="card h-100">
+                    <img class="card-img-top admin-property-image" src="@Url.Content(source)" alt="@(string.IsNullOrWhiteSpace(caption) ? AdminText.Get("PhotoAlt", image.Id) : caption)" loading="lazy" decoding="async" />
+                    <div class="card-body">
+                        <div class="form-check mb-2" data-caption-selection hidden>
+                            <input id="select-@image.Id" type="checkbox" class="form-check-input" data-caption-select />
+                            <label for="select-@image.Id" class="form-check-label">@AdminText.Get("SelectPhoto", image.Id)</label>
+                        </div>
+                        <input form="caption-batch" type="hidden" name="@(prefix).Id" value="@image.Id" />
+                        <input form="caption-batch" type="hidden" name="@(prefix).OriginalCaption" value="@row.OriginalCaption" />
+                        <input form="caption-batch" type="hidden" name="@(prefix).OriginalCaptionEn" value="@row.OriginalCaptionEn" />
+                        <div class="mb-2">
+                            <label for="caption-bg-@image.Id" class="form-label small">@AdminText.Get("CaptionBg")</label>
+                            <input form="caption-batch" id="caption-bg-@image.Id" name="@(prefix).Caption" value="@row.Caption" class="form-control form-control-sm" maxlength="500" data-caption-field="Caption" />
+                        </div>
+                        <div class="mb-3">
+                            <label for="caption-en-@image.Id" class="form-label small">@AdminText.Get("CaptionEn")</label>
+                            <input form="caption-batch" id="caption-en-@image.Id" name="@(prefix).CaptionEn" value="@row.CaptionEn" class="form-control form-control-sm" maxlength="500" data-caption-field="CaptionEn" />
+                        </div>
+                        @await Html.PartialAsync("_ImagePosition", new GalleryImagePositionViewModel
+                        {
+                            Id = image.Id, RoomId = roomId, Position = index + 1, Total = Model.Count
+                        })
+                        @if (roomId.HasValue && image.IsCover)
+                        {
+                            <span class="badge bg-success">@AdminText.Get("RoomCover")</span>
+                        }
+                        @if (roomId.HasValue && !image.IsCover)
+                        {
+                            <form asp-action="MakeCover" method="post" class="mt-2">
+                                @Html.AntiForgeryToken()
+                                <input type="hidden" name="id" value="@image.Id" />
+                                <button class="btn btn-sm btn-outline-success" type="submit">@AdminText.Get("MakeCover")</button>
+                            </form>
+                        }
+                        <form asp-action="@(roomId.HasValue ? "Delete" : "DeleteProperty")" method="post" class="mt-2" data-admin-confirm="@AdminText.Get("DeletePhotoConfirm")">
+                            @Html.AntiForgeryToken()
+                            <input type="hidden" name="id" value="@image.Id" />
+                            <input type="hidden" name="roomId" value="@roomId" />
+                            <button class="btn btn-sm btn-outline-danger" type="submit">@AdminText.Get("Delete")</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+    <button form="caption-batch" type="submit" class="btn btn-primary mt-4">@AdminText.Get("SaveAll")</button>
+</section>

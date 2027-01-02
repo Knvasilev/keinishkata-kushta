@@ -1,0 +1,13 @@
+@model KeinishkataKushta.Web.Areas.Admin.Models.RoomListItemViewModel
+<li class="admin-record-card" data-record-id="@Model.Id">
+    <h2 class="admin-record-heading">@Model.Name</h2>
+    <dl class="admin-record-fields">
+        <div class="admin-field-wide"><dt>@AdminText.Get("RoomCover")</dt><dd><partial name="_RecordCover" model="Model" /></dd></div>
+        <div class="admin-field-wide"><dt>@AdminText.Get("RoomSlug")</dt><dd>@Model.Slug</dd></div>
+        <div><dt>@AdminText.Get("Identifier")</dt><dd>@Model.Id</dd></div>
+        <div><dt>@AdminText.Get("RoomCapacity")</dt><dd>@Model.Capacity</dd></div>
+        <div><dt>@AdminText.Get("RoomPrice")</dt><dd>@Model.PricePerNight.ToString("0.00") €</dd></div>
+        <div><dt>@AdminText.Get("RoomPublished")</dt><dd>@AdminText.Get(Model.IsPublished ? "Yes" : "No")</dd></div>
+    </dl>
+    <partial name="_RecordActions" model="Model" />
+</li>

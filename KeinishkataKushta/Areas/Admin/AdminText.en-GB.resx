@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <data name="AccessDenied" xml:space="preserve"><value>Access denied</value></data>
+  <data name="AccessDeniedIntro" xml:space="preserve"><value>Log in with an administrator account.</value></data>
+  <data name="AccessDeniedTitle" xml:space="preserve"><value>You do not have access to this page.</value></data>
+  <data name="AccountCreated" xml:space="preserve"><value>The administrator account has been created. You can now log in.</value></data>
+  <data name="Actions" xml:space="preserve"><value>Actions</value></data>
+  <data name="Administration" xml:space="preserve"><value>Administration</value></data>
+  <data name="AdminLanguage" xml:space="preserve"><value>Administration language</value></data>
+  <data name="AdminNavigation" xml:space="preserve"><value>Administration navigation</value></data>
+  <data name="ApplyCaption" xml:space="preserve"><value>Apply to selected photos</value></data>
+  <data name="ApplyCaptionHelp" xml:space="preserve"><value>Existing captions are kept unless you choose to replace them. Review the edited fields before saving.</value></data>
+  <data name="ApplyCaptionLegend" xml:space="preserve"><value>Apply a caption to selected photos</value></data>
+  <data name="Availability" xml:space="preserve"><value>Availability</value></data>
+  <data name="AvailabilityAdd" xml:space="preserve"><value>Add entry</value></data>
+  <data name="AvailabilityAdminNote" xml:space="preserve"><value>Every reservation or closure blocks the whole property, regardless of the rooms included. Add reservations received by phone or through other platforms as well.</value></data>
+  <data name="AvailabilityArrival" xml:space="preserve"><value>Arrival</value></data>
+  <data name="AvailabilityChanged" xml:space="preserve"><value>This entry was changed or removed. Return to the list and reopen the current entry.</value></data>
+  <data name="AvailabilityConflict" xml:space="preserve"><value>These dates overlap another reservation or closure. Only one group can stay at a time.</value></data>
+  <data name="AvailabilityDelete" xml:space="preserve"><value>Delete entry</value></data>
+  <data name="AvailabilityDeleteConfirm" xml:space="preserve"><value>Release these dates on the calendar?</value></data>
+  <data name="AvailabilityDeparture" xml:space="preserve"><value>Departure</value></data>
+  <data name="AvailabilityEdit" xml:space="preserve"><value>Edit entry</value></data>
+  <data name="AvailabilityHistory" xml:space="preserve"><value>All entries</value></data>
+  <data name="AvailabilityInvalidDates" xml:space="preserve"><value>Departure must be after arrival.</value></data>
+  <data name="AvailabilityInvalidKind" xml:space="preserve"><value>Select a valid entry type.</value></data>
+  <data name="AvailabilityKind" xml:space="preserve"><value>Entry type</value></data>
+  <data name="AvailabilityMaintenance" xml:space="preserve"><value>Closed for maintenance</value></data>
+  <data name="AvailabilityNights" xml:space="preserve"><value>Enter arrival and departure dates. The departure date remains available for the next stay.</value></data>
+  <data name="AvailabilityNoEntries" xml:space="preserve"><value>There are no entries yet.</value></data>
+  <data name="AvailabilityNotes" xml:space="preserve"><value>Notes (admin only)</value></data>
+  <data name="AvailabilityReservation" xml:space="preserve"><value>Reservation</value></data>
+  <data name="AvailabilityRetry" xml:space="preserve"><value>Availability changed while saving. Check the calendar and try again.</value></data>
+  <data name="AvailabilityRoomsUsed" xml:space="preserve"><value>Rooms included (admin only)</value></data>
+  <data name="AvailabilitySaved" xml:space="preserve"><value>Availability changes saved.</value></data>
+  <data name="AvailabilityUpcoming" xml:space="preserve"><value>Current and upcoming</value></data>
+  <data name="BackToInquiries" xml:space="preserve"><value>Back to inquiries</value></data>
+  <data name="BackToRooms" xml:space="preserve"><value>Back to rooms</value></data>
+  <data name="BadRequest" xml:space="preserve"><value>Invalid request. Reopen the page and try again.</value></data>
+  <data name="BulgarianLanguage" xml:space="preserve"><value>Bulgarian</value></data>
+  <data name="Cancel" xml:space="preserve"><value>Cancel</value></data>
+  <data name="CapacityStep" xml:space="preserve"><value>Enter a whole number of guests.</value></data>
+  <data name="CaptionApplied" xml:space="preserve"><value>Photos with updated captions: {0}. Review the edits and choose Save all changes.</value></data>
+  <data name="CaptionApplyInvalid" xml:space="preserve"><value>Select at least one photo and enter a caption of 1–500 characters.</value></data>
+  <data name="CaptionBg" xml:space="preserve"><value>Caption (Bulgarian)</value></data>
+  <data name="CaptionConflict" xml:space="preserve"><value>Photo {0} changed in another session. No changes were saved. Copy your edits, reload the gallery, and try again.</value></data>
+  <data name="CaptionEn" xml:space="preserve"><value>Caption (English)</value></data>
+  <data name="CaptionHelp" xml:space="preserve"><value>Edit the Bulgarian and English captions below and save them together. For empty English captions the public site shows the Bulgarian text. Each caption can contain up to 500 characters.</value></data>
+  <data name="CaptionLanguage" xml:space="preserve"><value>Caption language</value></data>
+  <data name="CaptionLength" xml:space="preserve"><value>Each caption can contain up to 500 characters.</value></data>
+  <data name="CaptionRowLength" xml:space="preserve"><value>Each caption for photo {0} can contain up to 500 characters.</value></data>
+  <data name="CaptionSaveCount" xml:space="preserve"><value>Photos with saved captions: {0}.</value></data>
+  <data name="CaptionSaveReminder" xml:space="preserve"><value>To save your edits, choose Save all changes.</value></data>
+  <data name="CaptionSelected" xml:space="preserve"><value>Selected photos: {0}. To save edits, choose Save all changes.</value></data>
+  <data name="CaptionsSaved" xml:space="preserve"><value>Photo captions saved.</value></data>
+  <data name="CaptionToApply" xml:space="preserve"><value>Caption to apply</value></data>
+  <data name="CaptionUnsaved" xml:space="preserve"><value>There are unsaved caption changes. Choose Save all changes when ready.</value></data>
+  <data name="ClearPhotoSelection" xml:space="preserve"><value>Clear selection</value></data>
+  <data name="CourtyardExample" xml:space="preserve"><value>E.g. “Двор”</value></data>
+  <data name="CreateAccount" xml:space="preserve"><value>Create account</value></data>
+  <data name="CreateRoom" xml:space="preserve"><value>Add room</value></data>
+  <data name="Dashboard" xml:space="preserve"><value>Dashboard</value></data>
+  <data name="Delete" xml:space="preserve"><value>Delete</value></data>
+  <data name="DeleteInquiry" xml:space="preserve"><value>Delete inquiry</value></data>
+  <data name="DeleteInquiryConfirm" xml:space="preserve"><value>Delete this inquiry?</value></data>
+  <data name="DeletePhotoConfirm" xml:space="preserve"><value>Delete this photo?</value></data>
+  <data name="DeleteRoom" xml:space="preserve"><value>Delete room</value></data>
+  <data name="DeleteRoomConfirm" xml:space="preserve"><value>Are you sure you want to delete “{0}”?</value></data>
+  <data name="Details" xml:space="preserve"><value>Details</value></data>
+  <data name="Edit" xml:space="preserve"><value>Edit</value></data>
+  <data name="EditCaptions" xml:space="preserve"><value>Edit photo captions</value></data>
+  <data name="EditRoom" xml:space="preserve"><value>Edit room</value></data>
+  <data name="EnglishLanguage" xml:space="preserve"><value>English</value></data>
+  <data name="Gallery" xml:space="preserve"><value>Gallery</value></data>
+  <data name="GalleryEmpty" xml:space="preserve"><value>No photos have been uploaded yet.</value></data>
+  <data name="HouseGallery" xml:space="preserve"><value>House gallery</value></data>
+  <data name="Identifier" xml:space="preserve"><value>ID</value></data>
+  <data name="Inquiries" xml:space="preserve"><value>Inquiries</value></data>
+  <data name="InquiryDetails" xml:space="preserve"><value>Inquiry details</value></data>
+  <data name="InquiryEmail" xml:space="preserve"><value>Email</value></data>
+  <data name="InquiryEmpty" xml:space="preserve"><value>There are no inquiries yet.</value></data>
+  <data name="InquiryMessage" xml:space="preserve"><value>Message</value></data>
+  <data name="InquiryNew" xml:space="preserve"><value>New</value></data>
+  <data name="InquiryPhone" xml:space="preserve"><value>Phone</value></data>
+  <data name="InquiryProcessed" xml:space="preserve"><value>Processed</value></data>
+  <data name="InquirySent" xml:space="preserve"><value>Sent (Sofia time)</value></data>
+  <data name="InquiryStatus" xml:space="preserve"><value>Status</value></data>
+  <data name="InvalidCredentials" xml:space="preserve"><value>Invalid username or password.</value></data>
+  <data name="Login" xml:space="preserve"><value>Log in</value></data>
+  <data name="LoginIntro" xml:space="preserve"><value>Enter your administrator credentials.</value></data>
+  <data name="LoginRateLimit" xml:space="preserve"><value>Too many attempts. Wait a minute and try again.</value></data>
+  <data name="LoginTitle" xml:space="preserve"><value>Log in to administration</value></data>
+  <data name="Logout" xml:space="preserve"><value>Log out</value></data>
+  <data name="MakeCover" xml:space="preserve"><value>Make cover</value></data>
+  <data name="MovePhoto" xml:space="preserve"><value>Move</value></data>
+  <data name="Name" xml:space="preserve"><value>Name</value></data>
+  <data name="No" xml:space="preserve"><value>No</value></data>
+  <data name="NoCaptionChanges" xml:space="preserve"><value>There are no caption changes to save.</value></data>
+  <data name="NotFound" xml:space="preserve"><value>The page or record was not found.</value></data>
+  <data name="OptionalCaptionBg" xml:space="preserve"><value>Caption (Bulgarian, optional)</value></data>
+  <data name="OptionalCaptionEn" xml:space="preserve"><value>Caption (English, optional)</value></data>
+  <data name="Password" xml:space="preserve"><value>Password</value></data>
+  <data name="PasswordConfirm" xml:space="preserve"><value>Confirm password</value></data>
+  <data name="PasswordConfirmRequired" xml:space="preserve"><value>Confirm your password.</value></data>
+  <data name="PasswordHelp" xml:space="preserve"><value>Use at least 12 characters, including an uppercase letter, a lowercase letter, a digit, and a special character.</value></data>
+  <data name="PasswordLength" xml:space="preserve"><value>Enter a password with at least 12 characters.</value></data>
+  <data name="PasswordRequired" xml:space="preserve"><value>Enter a password.</value></data>
+  <data name="PasswordsMismatch" xml:space="preserve"><value>The passwords do not match.</value></data>
+  <data name="PasswordStrength" xml:space="preserve"><value>The password must contain an uppercase letter, a lowercase letter, a digit, and a special character.</value></data>
+  <data name="PhotoAlt" xml:space="preserve"><value>Photo {0}</value></data>
+  <data name="PhotoCaptions" xml:space="preserve"><value>Photo captions</value></data>
+  <data name="PhotoMoved" xml:space="preserve"><value>The photo moved to position {0}.</value></data>
+  <data name="PhotoPosition" xml:space="preserve"><value>Position</value></data>
+  <data name="PhotoPositionLabel" xml:space="preserve"><value>Position for photo {0}</value></data>
+  <data name="Photos" xml:space="preserve"><value>Photos</value></data>
+  <data name="PriceStep" xml:space="preserve"><value>Enter a price with up to two decimal places.</value></data>
+  <data name="PropertyGalleryIntro" xml:space="preserve"><value>Courtyard, tavern, barbecue, exterior, and other shared spaces.</value></data>
+  <data name="PropertyGalleryTitle" xml:space="preserve"><value>House and grounds gallery</value></data>
+  <data name="PropertyName" xml:space="preserve"><value>Keinishkata Kushta</value></data>
+  <data name="PublicCalendar" xml:space="preserve"><value>View public calendar</value></data>
+  <data name="PublicGallery" xml:space="preserve"><value>View public gallery</value></data>
+  <data name="PublicGalleryNewTab" xml:space="preserve"><value>View public gallery (opens in a new tab)</value></data>
+  <data name="ReplaceCaptions" xml:space="preserve"><value>Replace existing captions in this language</value></data>
+  <data name="RoomCapacity" xml:space="preserve"><value>Capacity</value></data>
+  <data name="RoomCover" xml:space="preserve"><value>Cover photo</value></data>
+  <data name="RoomCoverAlt" xml:space="preserve"><value>Cover photo of “{0}”</value></data>
+  <data name="RoomDescriptionBg" xml:space="preserve"><value>Description (Bulgarian)</value></data>
+  <data name="RoomDescriptionEn" xml:space="preserve"><value>Description (English)</value></data>
+  <data name="RoomEmpty" xml:space="preserve"><value>No rooms have been added yet.</value></data>
+  <data name="RoomGalleryTitle" xml:space="preserve"><value>Gallery for “{0}”</value></data>
+  <data name="RoomLanguageHelp" xml:space="preserve"><value>Enter Bulgarian and English content in the corresponding fields. For each empty English field, the public site shows the Bulgarian text.</value></data>
+  <data name="RoomNameBg" xml:space="preserve"><value>Name (Bulgarian)</value></data>
+  <data name="RoomNameEn" xml:space="preserve"><value>Name (English)</value></data>
+  <data name="RoomNoCover" xml:space="preserve"><value>No cover</value></data>
+  <data name="RoomPrice" xml:space="preserve"><value>Price per night (EUR)</value></data>
+  <data name="RoomPublished" xml:space="preserve"><value>Published</value></data>
+  <data name="Rooms" xml:space="preserve"><value>Rooms</value></data>
+  <data name="RoomSlug" xml:space="preserve"><value>URL slug</value></data>
+  <data name="RoomSlugConflict" xml:space="preserve"><value>This URL slug is already in use. Choose a different one.</value></data>
+  <data name="RoomSlugHelp" xml:space="preserve"><value>Leave blank to generate the URL slug from the room name.</value></data>
+  <data name="Save" xml:space="preserve"><value>Save</value></data>
+  <data name="SaveAll" xml:space="preserve"><value>Save all changes</value></data>
+  <data name="SaveCaptions" xml:space="preserve"><value>Save captions</value></data>
+  <data name="SaveChanges" xml:space="preserve"><value>Save changes</value></data>
+  <data name="SelectAllPhotos" xml:space="preserve"><value>Select all photos</value></data>
+  <data name="SelectPhoto" xml:space="preserve"><value>Select photo {0}</value></data>
+  <data name="SetupHeading" xml:space="preserve"><value>Create an administrator</value></data>
+  <data name="SetupIntro" xml:space="preserve"><value>This page is available locally before the first account is created.</value></data>
+  <data name="SetupLabel" xml:space="preserve"><value>Initial setup</value></data>
+  <data name="SetupTitle" xml:space="preserve"><value>Create an administrator</value></data>
+  <data name="SwitchToBg" xml:space="preserve"><value>Bulgarian</value></data>
+  <data name="SwitchToEn" xml:space="preserve"><value>English</value></data>
+  <data name="TavernExample" xml:space="preserve"><value>E.g. “Tavern and kitchen”</value></data>
+  <data name="UnexpectedError" xml:space="preserve"><value>Something went wrong. Please try again later.</value></data>
+  <data name="UploadCount" xml:space="preserve"><value>Photos uploaded: {0}.</value></data>
+  <data name="UploadFormat" xml:space="preserve"><value>Only JPG, PNG, and WEBP images are allowed. No photos were uploaded.</value></data>
+  <data name="UploadHelp" xml:space="preserve"><value>Up to 20 photos in JPG, PNG, or WEBP format, at most 5 MB each.</value></data>
+  <data name="UploadLimit" xml:space="preserve"><value>You can upload up to 20 photos at once.</value></data>
+  <data name="UploadPhotos" xml:space="preserve"><value>Upload photos</value></data>
+  <data name="UploadRoomInvalid" xml:space="preserve"><value>Check the selected room and captions. Each caption can contain up to 500 characters.</value></data>
+  <data name="UploadSelect" xml:space="preserve"><value>Choose at least one image file.</value></data>
+  <data name="UploadSize" xml:space="preserve"><value>Each image must be between 1 byte and 5 MB. No photos were uploaded.</value></data>
+  <data name="UseFirstAsCover" xml:space="preserve"><value>Use the first photo as the cover</value></data>
+  <data name="Username" xml:space="preserve"><value>Username</value></data>
+  <data name="UsernameCharacters" xml:space="preserve"><value>Use only Latin letters, digits, a full stop, a hyphen, or an underscore.</value></data>
+  <data name="UsernameLength" xml:space="preserve"><value>The username must be between 4 and 100 characters.</value></data>
+  <data name="UsernameRequired" xml:space="preserve"><value>Enter your username.</value></data>
+  <data name="ValidationCapacity" xml:space="preserve"><value>Enter a capacity of {1} to {2} guests.</value></data>
+  <data name="ValidationInvalidField" xml:space="preserve"><value>Enter a valid value for {0}.</value></data>
+  <data name="ValidationInvalidValue" xml:space="preserve"><value>Enter a valid value.</value></data>
+  <data name="ValidationLength" xml:space="preserve"><value>Enter no more than {1} characters for {0}.</value></data>
+  <data name="ValidationMissingValue" xml:space="preserve"><value>Enter a value.</value></data>
+  <data name="ValidationNumber" xml:space="preserve"><value>Enter a number for {0}.</value></data>
+  <data name="ValidationPrice" xml:space="preserve"><value>Enter a price between €0.01 and €999,999.</value></data>
+  <data name="ValidationRequired" xml:space="preserve"><value>Complete the {0} field.</value></data>
+  <data name="WholeHouse" xml:space="preserve"><value>Whole house</value></data>
+  <data name="Yes" xml:space="preserve"><value>Yes</value></data>
+  <data name="AdminMenu" xml:space="preserve"><value>Menu</value></data>
+</root>

@@ -39,7 +39,7 @@ dotnet ef database update --project .\KeinishkataKushta.Data\KeinishkataKushta.D
 If `dotnet ef` is not installed:
 
 ```powershell
-dotnet tool install --global dotnet-ef --version 8.0.11
+dotnet tool install --global dotnet-ef --version 10.0.16
 ```
 
 Public calendar: `/Availability`. The header's green action and the footer link
@@ -47,7 +47,9 @@ lead there. Room details also link to the shared calendar.
 
 Admin: `/Admin/Availability`, using the existing admin login. Add, edit, and remove
 reservations or maintenance closures there. Removal requires a confirmation page
-and an antiforgery-protected POST. The public calendar has no booking forms and
+and an antiforgery-protected POST. The admin header selects the language for
+these lists, forms and validation messages. The public calendar follows its own
+BG/EN preference. The public calendar has no booking forms and
 receives no private notes or room-use information.
 
 ## Manual Checks
@@ -112,5 +114,6 @@ dates and no database access:
 dotnet run --project .\tests\Availability.Tests\Availability.Tests.csproj -- --preview --contentRoot "$PWD\KeinishkataKushta"
 ```
 
-It listens only on `http://127.0.0.1:5192/Availability`, blocks other actions, and
-is not the real booking calendar. Stop it with Ctrl+C after previewing.
+It listens on loopback. `/Availability` renders the sample calendar; `/` now
+renders a synthetic homepage for [room-card QA](docs/ROOM-CARDS.md). Other actions
+are blocked. Neither page reads the real database. Stop it with Ctrl+C after previewing.

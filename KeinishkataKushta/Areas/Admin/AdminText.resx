@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <data name="AccessDenied" xml:space="preserve"><value>Нямате достъп</value></data>
+  <data name="AccessDeniedIntro" xml:space="preserve"><value>Влезте с администраторски акаунт.</value></data>
+  <data name="AccessDeniedTitle" xml:space="preserve"><value>Нямате достъп до тази страница.</value></data>
+  <data name="AccountCreated" xml:space="preserve"><value>Администраторският акаунт е създаден. Вече можете да влезете.</value></data>
+  <data name="Actions" xml:space="preserve"><value>Действия</value></data>
+  <data name="Administration" xml:space="preserve"><value>Администрация</value></data>
+  <data name="AdminLanguage" xml:space="preserve"><value>Език на администрацията</value></data>
+  <data name="AdminNavigation" xml:space="preserve"><value>Навигация в администрацията</value></data>
+  <data name="ApplyCaption" xml:space="preserve"><value>Приложи към избраните снимки</value></data>
+  <data name="ApplyCaptionHelp" xml:space="preserve"><value>Съществуващите надписи се запазват, освен ако изберете да ги замените. Прегледайте попълнените полета, преди да запазите промените.</value></data>
+  <data name="ApplyCaptionLegend" xml:space="preserve"><value>Добавяне на общ надпис към избрани снимки</value></data>
+  <data name="Availability" xml:space="preserve"><value>Наличност</value></data>
+  <data name="AvailabilityAdd" xml:space="preserve"><value>Добави период</value></data>
+  <data name="AvailabilityAdminNote" xml:space="preserve"><value>Всяка резервация или затваряне блокира цялата къща, независимо от броя предоставени стаи. Добавяйте и резервациите по телефон или от други платформи.</value></data>
+  <data name="AvailabilityArrival" xml:space="preserve"><value>Пристигане</value></data>
+  <data name="AvailabilityChanged" xml:space="preserve"><value>Записът е променен или изтрит междувременно. Върнете се към списъка и отворете актуалния запис.</value></data>
+  <data name="AvailabilityConflict" xml:space="preserve"><value>Периодът се застъпва с друга резервация или затваряне. Къщата приема само една група наведнъж.</value></data>
+  <data name="AvailabilityDelete" xml:space="preserve"><value>Изтриване на период</value></data>
+  <data name="AvailabilityDeleteConfirm" xml:space="preserve"><value>Да се освободи ли този период в календара?</value></data>
+  <data name="AvailabilityDeparture" xml:space="preserve"><value>Отпътуване</value></data>
+  <data name="AvailabilityEdit" xml:space="preserve"><value>Редактиране на период</value></data>
+  <data name="AvailabilityHistory" xml:space="preserve"><value>Всички периоди</value></data>
+  <data name="AvailabilityInvalidDates" xml:space="preserve"><value>Датата на отпътуване трябва да е след датата на пристигане.</value></data>
+  <data name="AvailabilityInvalidKind" xml:space="preserve"><value>Изберете валиден вид на периода.</value></data>
+  <data name="AvailabilityKind" xml:space="preserve"><value>Вид на периода</value></data>
+  <data name="AvailabilityMaintenance" xml:space="preserve"><value>Затворено за поддръжка</value></data>
+  <data name="AvailabilityNights" xml:space="preserve"><value>Посочете датите на пристигане и отпътуване. Денят на отпътуване остава свободен за следващ престой.</value></data>
+  <data name="AvailabilityNoEntries" xml:space="preserve"><value>Няма добавени периоди.</value></data>
+  <data name="AvailabilityNotes" xml:space="preserve"><value>Бележки (само за администрацията)</value></data>
+  <data name="AvailabilityReservation" xml:space="preserve"><value>Резервация</value></data>
+  <data name="AvailabilityRetry" xml:space="preserve"><value>Данните са променени междувременно. Проверете календара и опитайте отново.</value></data>
+  <data name="AvailabilityRoomsUsed" xml:space="preserve"><value>Предоставени стаи (само за администрацията)</value></data>
+  <data name="AvailabilitySaved" xml:space="preserve"><value>Промените в наличността са запазени.</value></data>
+  <data name="AvailabilityUpcoming" xml:space="preserve"><value>Текущи и предстоящи</value></data>
+  <data name="BackToInquiries" xml:space="preserve"><value>Обратно към запитванията</value></data>
+  <data name="BackToRooms" xml:space="preserve"><value>Обратно към стаите</value></data>
+  <data name="BadRequest" xml:space="preserve"><value>Заявката е невалидна. Отворете страницата отново и опитайте пак.</value></data>
+  <data name="BulgarianLanguage" xml:space="preserve"><value>Български</value></data>
+  <data name="Cancel" xml:space="preserve"><value>Отказ</value></data>
+  <data name="CapacityStep" xml:space="preserve"><value>Въведете цял брой гости.</value></data>
+  <data name="CaptionApplied" xml:space="preserve"><value>Снимки с променен надпис: {0}. Прегледайте редакциите и изберете „Запази всички промени“.</value></data>
+  <data name="CaptionApplyInvalid" xml:space="preserve"><value>Изберете поне една снимка и въведете надпис от 1 до 500 знака.</value></data>
+  <data name="CaptionBg" xml:space="preserve"><value>Надпис (български)</value></data>
+  <data name="CaptionConflict" xml:space="preserve"><value>Снимка №{0} е променена в друга сесия. Промените не са запазени. Копирайте редакциите си, заредете отново галерията и опитайте пак.</value></data>
+  <data name="CaptionEn" xml:space="preserve"><value>Надпис (английски)</value></data>
+  <data name="CaptionHelp" xml:space="preserve"><value>Редактирайте надписите на български и английски, след което запазете промените наведнъж. При празен английски надпис публичният сайт показва българския. Всеки надпис може да съдържа до 500 знака.</value></data>
+  <data name="CaptionLanguage" xml:space="preserve"><value>Език на надписа</value></data>
+  <data name="CaptionLength" xml:space="preserve"><value>Всеки надпис може да съдържа до 500 знака.</value></data>
+  <data name="CaptionRowLength" xml:space="preserve"><value>Надписите на снимка №{0} могат да съдържат до 500 знака всеки.</value></data>
+  <data name="CaptionSaveCount" xml:space="preserve"><value>Снимки със запазени надписи: {0}.</value></data>
+  <data name="CaptionSaveReminder" xml:space="preserve"><value>За да запазите редакциите, изберете „Запази всички промени“.</value></data>
+  <data name="CaptionSelected" xml:space="preserve"><value>Избрани снимки: {0}. За да запазите редакциите, изберете „Запази всички промени“.</value></data>
+  <data name="CaptionsSaved" xml:space="preserve"><value>Надписите на снимката са запазени.</value></data>
+  <data name="CaptionToApply" xml:space="preserve"><value>Общ надпис</value></data>
+  <data name="CaptionUnsaved" xml:space="preserve"><value>Има незапазени надписи. Когато сте готови, изберете „Запази всички промени“.</value></data>
+  <data name="ClearPhotoSelection" xml:space="preserve"><value>Изчисти избора</value></data>
+  <data name="CourtyardExample" xml:space="preserve"><value>Напр. „Двор“</value></data>
+  <data name="CreateAccount" xml:space="preserve"><value>Създай акаунт</value></data>
+  <data name="CreateRoom" xml:space="preserve"><value>Добави стая</value></data>
+  <data name="Dashboard" xml:space="preserve"><value>Табло</value></data>
+  <data name="Delete" xml:space="preserve"><value>Изтрий</value></data>
+  <data name="DeleteInquiry" xml:space="preserve"><value>Изтрий запитването</value></data>
+  <data name="DeleteInquiryConfirm" xml:space="preserve"><value>Да се изтрие ли това запитване?</value></data>
+  <data name="DeletePhotoConfirm" xml:space="preserve"><value>Да се изтрие ли тази снимка?</value></data>
+  <data name="DeleteRoom" xml:space="preserve"><value>Изтриване на стая</value></data>
+  <data name="DeleteRoomConfirm" xml:space="preserve"><value>Сигурни ли сте, че искате да изтриете стая „{0}“?</value></data>
+  <data name="Details" xml:space="preserve"><value>Преглед</value></data>
+  <data name="Edit" xml:space="preserve"><value>Редактирай</value></data>
+  <data name="EditCaptions" xml:space="preserve"><value>Редактиране на надписите</value></data>
+  <data name="EditRoom" xml:space="preserve"><value>Редактиране на стая</value></data>
+  <data name="EnglishLanguage" xml:space="preserve"><value>Английски</value></data>
+  <data name="Gallery" xml:space="preserve"><value>Галерия</value></data>
+  <data name="GalleryEmpty" xml:space="preserve"><value>Все още няма качени снимки.</value></data>
+  <data name="HouseGallery" xml:space="preserve"><value>Галерия на къщата</value></data>
+  <data name="Identifier" xml:space="preserve"><value>№</value></data>
+  <data name="Inquiries" xml:space="preserve"><value>Запитвания</value></data>
+  <data name="InquiryDetails" xml:space="preserve"><value>Данни за запитването</value></data>
+  <data name="InquiryEmail" xml:space="preserve"><value>Имейл</value></data>
+  <data name="InquiryEmpty" xml:space="preserve"><value>Все още няма запитвания.</value></data>
+  <data name="InquiryMessage" xml:space="preserve"><value>Съобщение</value></data>
+  <data name="InquiryNew" xml:space="preserve"><value>Ново</value></data>
+  <data name="InquiryPhone" xml:space="preserve"><value>Телефон</value></data>
+  <data name="InquiryProcessed" xml:space="preserve"><value>Обработено</value></data>
+  <data name="InquirySent" xml:space="preserve"><value>Изпратено (час в България)</value></data>
+  <data name="InquiryStatus" xml:space="preserve"><value>Статус</value></data>
+  <data name="InvalidCredentials" xml:space="preserve"><value>Невалидно потребителско име или парола.</value></data>
+  <data name="Login" xml:space="preserve"><value>Вход</value></data>
+  <data name="LoginIntro" xml:space="preserve"><value>Въведете администраторските си данни.</value></data>
+  <data name="LoginRateLimit" xml:space="preserve"><value>Твърде много опити. Изчакайте една минута и опитайте отново.</value></data>
+  <data name="LoginTitle" xml:space="preserve"><value>Вход в администрацията</value></data>
+  <data name="Logout" xml:space="preserve"><value>Изход</value></data>
+  <data name="MakeCover" xml:space="preserve"><value>Направи основна</value></data>
+  <data name="MovePhoto" xml:space="preserve"><value>Премести</value></data>
+  <data name="Name" xml:space="preserve"><value>Име</value></data>
+  <data name="No" xml:space="preserve"><value>Не</value></data>
+  <data name="NoCaptionChanges" xml:space="preserve"><value>Няма промени в надписите за запазване.</value></data>
+  <data name="NotFound" xml:space="preserve"><value>Страницата или записът не е намерен.</value></data>
+  <data name="OptionalCaptionBg" xml:space="preserve"><value>Надпис (български, по желание)</value></data>
+  <data name="OptionalCaptionEn" xml:space="preserve"><value>Надпис (английски, по желание)</value></data>
+  <data name="Password" xml:space="preserve"><value>Парола</value></data>
+  <data name="PasswordConfirm" xml:space="preserve"><value>Повторете паролата</value></data>
+  <data name="PasswordConfirmRequired" xml:space="preserve"><value>Повторете паролата.</value></data>
+  <data name="PasswordHelp" xml:space="preserve"><value>Паролата трябва да съдържа поне 12 знака, включително главна и малка буква, цифра и специален знак.</value></data>
+  <data name="PasswordLength" xml:space="preserve"><value>Паролата трябва да съдържа поне 12 знака.</value></data>
+  <data name="PasswordRequired" xml:space="preserve"><value>Въведете парола.</value></data>
+  <data name="PasswordsMismatch" xml:space="preserve"><value>Паролите не съвпадат.</value></data>
+  <data name="PasswordStrength" xml:space="preserve"><value>Паролата трябва да съдържа главна и малка буква, цифра и специален знак.</value></data>
+  <data name="PhotoAlt" xml:space="preserve"><value>Снимка №{0}</value></data>
+  <data name="PhotoCaptions" xml:space="preserve"><value>Надписи на снимките</value></data>
+  <data name="PhotoMoved" xml:space="preserve"><value>Снимката е преместена на позиция {0}.</value></data>
+  <data name="PhotoPosition" xml:space="preserve"><value>Позиция</value></data>
+  <data name="PhotoPositionLabel" xml:space="preserve"><value>Позиция на снимка №{0}</value></data>
+  <data name="Photos" xml:space="preserve"><value>Снимки</value></data>
+  <data name="PriceStep" xml:space="preserve"><value>Въведете цена с най-много два знака след десетичната запетая.</value></data>
+  <data name="PropertyGalleryIntro" xml:space="preserve"><value>Двор, механа, барбекю, фасада и други общи пространства.</value></data>
+  <data name="PropertyGalleryTitle" xml:space="preserve"><value>Галерия на къщата и двора</value></data>
+  <data name="PropertyName" xml:space="preserve"><value>Къщата на Кейнишката</value></data>
+  <data name="PublicCalendar" xml:space="preserve"><value>Виж публичния календар</value></data>
+  <data name="PublicGallery" xml:space="preserve"><value>Виж публичната галерия</value></data>
+  <data name="PublicGalleryNewTab" xml:space="preserve"><value>Виж публичната галерия (отваря се в нов раздел)</value></data>
+  <data name="ReplaceCaptions" xml:space="preserve"><value>Замени съществуващите надписи на този език</value></data>
+  <data name="RoomCapacity" xml:space="preserve"><value>Капацитет</value></data>
+  <data name="RoomCover" xml:space="preserve"><value>Основна снимка</value></data>
+  <data name="RoomCoverAlt" xml:space="preserve"><value>Основна снимка на стая „{0}“</value></data>
+  <data name="RoomDescriptionBg" xml:space="preserve"><value>Описание (български)</value></data>
+  <data name="RoomDescriptionEn" xml:space="preserve"><value>Описание (английски)</value></data>
+  <data name="RoomEmpty" xml:space="preserve"><value>Все още няма добавени стаи.</value></data>
+  <data name="RoomGalleryTitle" xml:space="preserve"><value>Галерия на стая „{0}“</value></data>
+  <data name="RoomLanguageHelp" xml:space="preserve"><value>Въведете текст на български и английски в съответните полета. Когато английско поле е празно, публичният сайт показва българския текст за него.</value></data>
+  <data name="RoomNameBg" xml:space="preserve"><value>Име (български)</value></data>
+  <data name="RoomNameEn" xml:space="preserve"><value>Име (английски)</value></data>
+  <data name="RoomNoCover" xml:space="preserve"><value>Няма снимка</value></data>
+  <data name="RoomPrice" xml:space="preserve"><value>Цена на нощувка (EUR)</value></data>
+  <data name="RoomPublished" xml:space="preserve"><value>Публикувана</value></data>
+  <data name="Rooms" xml:space="preserve"><value>Стаи</value></data>
+  <data name="RoomSlug" xml:space="preserve"><value>Адрес на стаята</value></data>
+  <data name="RoomSlugConflict" xml:space="preserve"><value>Този адрес вече се използва. Изберете друг.</value></data>
+  <data name="RoomSlugHelp" xml:space="preserve"><value>Оставете полето празно, за да се създаде адрес от името на стаята.</value></data>
+  <data name="Save" xml:space="preserve"><value>Запази</value></data>
+  <data name="SaveAll" xml:space="preserve"><value>Запази всички промени</value></data>
+  <data name="SaveCaptions" xml:space="preserve"><value>Запази надписите</value></data>
+  <data name="SaveChanges" xml:space="preserve"><value>Запази промените</value></data>
+  <data name="SelectAllPhotos" xml:space="preserve"><value>Избери всички снимки</value></data>
+  <data name="SelectPhoto" xml:space="preserve"><value>Избери снимка №{0}</value></data>
+  <data name="SetupHeading" xml:space="preserve"><value>Създайте администратор</value></data>
+  <data name="SetupIntro" xml:space="preserve"><value>Тази страница е достъпна само локално и само преди създаването на първия акаунт.</value></data>
+  <data name="SetupLabel" xml:space="preserve"><value>Първоначална настройка</value></data>
+  <data name="SetupTitle" xml:space="preserve"><value>Създаване на администратор</value></data>
+  <data name="SwitchToBg" xml:space="preserve"><value>Български</value></data>
+  <data name="SwitchToEn" xml:space="preserve"><value>Английски</value></data>
+  <data name="TavernExample" xml:space="preserve"><value>Напр. „Tavern and kitchen“</value></data>
+  <data name="UnexpectedError" xml:space="preserve"><value>Възникна грешка. Опитайте отново по-късно.</value></data>
+  <data name="UploadCount" xml:space="preserve"><value>Качени снимки: {0}.</value></data>
+  <data name="UploadFormat" xml:space="preserve"><value>Разрешени са само снимки във формат JPG, PNG и WEBP. Снимките не са качени.</value></data>
+  <data name="UploadHelp" xml:space="preserve"><value>До 20 снимки във формат JPG, PNG или WEBP, до 5 MB всяка.</value></data>
+  <data name="UploadLimit" xml:space="preserve"><value>Можете да качите до 20 снимки наведнъж.</value></data>
+  <data name="UploadPhotos" xml:space="preserve"><value>Качи снимки</value></data>
+  <data name="UploadRoomInvalid" xml:space="preserve"><value>Проверете избраната стая и надписите. Всеки надпис може да съдържа до 500 знака.</value></data>
+  <data name="UploadSelect" xml:space="preserve"><value>Изберете поне един файл със снимка.</value></data>
+  <data name="UploadSize" xml:space="preserve"><value>Всяка снимка трябва да е с размер между 1 байт и 5 MB. Снимките не са качени.</value></data>
+  <data name="UseFirstAsCover" xml:space="preserve"><value>Използвай първата снимка като основна</value></data>
+  <data name="Username" xml:space="preserve"><value>Потребителско име</value></data>
+  <data name="UsernameCharacters" xml:space="preserve"><value>Използвайте само латински букви, цифри, точка, тире или долна черта.</value></data>
+  <data name="UsernameLength" xml:space="preserve"><value>Потребителското име трябва да е между 4 и 100 знака.</value></data>
+  <data name="UsernameRequired" xml:space="preserve"><value>Въведете потребителско име.</value></data>
+  <data name="ValidationCapacity" xml:space="preserve"><value>Въведете капацитет от {1} до {2} гости.</value></data>
+  <data name="ValidationInvalidField" xml:space="preserve"><value>Въведете валидна стойност в полето „{0}“.</value></data>
+  <data name="ValidationInvalidValue" xml:space="preserve"><value>Въведете валидна стойност.</value></data>
+  <data name="ValidationLength" xml:space="preserve"><value>Полето „{0}“ може да съдържа най-много {1} знака.</value></data>
+  <data name="ValidationMissingValue" xml:space="preserve"><value>Въведете стойност.</value></data>
+  <data name="ValidationNumber" xml:space="preserve"><value>Въведете число в полето „{0}“.</value></data>
+  <data name="ValidationPrice" xml:space="preserve"><value>Въведете цена от 0,01 до 999 999 евро.</value></data>
+  <data name="ValidationRequired" xml:space="preserve"><value>Попълнете полето „{0}“.</value></data>
+  <data name="WholeHouse" xml:space="preserve"><value>Цялата къща</value></data>
+  <data name="Yes" xml:space="preserve"><value>Да</value></data>
+  <data name="AdminMenu" xml:space="preserve"><value>Меню</value></data>
+</root>

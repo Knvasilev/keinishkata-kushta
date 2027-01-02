@@ -1,8 +1,8 @@
 @{
-    ViewData["Title"] = "Нямате достъп";
+    ViewData["Title"] = AdminText.Get("AccessDenied");
 }
 
 <div class="alert alert-danger">
-    <h1 class="h3">Нямате достъп до тази страница.</h1>
-    <p class="mb-0">Влезте с администраторски акаунт.</p>
+    <h1 class="h3">@AdminText.Get("AccessDeniedTitle")</h1>
+    <p class="mb-0">@AdminText.Get("AccessDeniedIntro")</p>
 </div>

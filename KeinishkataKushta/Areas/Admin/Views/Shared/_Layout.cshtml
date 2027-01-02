@@ -1,34 +1,58 @@
-﻿<!DOCTYPE html>
-<html lang="en">
+﻿@using System.Globalization
+@{
+    var controller = ViewContext.RouteData.Values["controller"]?.ToString();
+    var action = ViewContext.RouteData.Values["action"]?.ToString();
+    var roomGallery = controller == "Gallery" && action is "Index" or "Upload";
+    bool Current(string section) => section == "Room"
+        ? controller == "Room" || roomGallery
+        : controller == section && !roomGallery;
+    string? CurrentLocation(string section) => !Current(section) ? null
+        : controller == section && action == (section == "Gallery" ? "Property" : "Index") ? "page" : "location";
+}
+<!DOCTYPE html>
+<html lang="@CultureInfo.CurrentUICulture.Name">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>@ViewData["Title"] - Admin</title>
+    <title>@ViewData["Title"] · @AdminText.Get("Administration")</title>
 
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/admin.css" asp-append-version="true" />
 </head>
-<body>
-    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
-        <div class="container">
-            <a class="navbar-brand" asp-area="Admin" asp-controller="Home" asp-action="Index">Admin</a>
+<body class="admin-body">
+    <nav class="navbar navbar-expand-xl navbar-dark bg-dark admin-navbar" aria-label="@AdminText.Get("AdminNavigation")">
+        <div class="container gap-2">
+            <a class="navbar-brand" asp-area="Admin" asp-controller="Home" asp-action="Index">@AdminText.Get("Administration")</a>
 
             @if (User.Identity?.IsAuthenticated == true)
             {
-                <div class="navbar-nav me-auto">
-                    <a class="nav-link" asp-area="Admin" asp-controller="Home" asp-action="Index">Dashboard</a>
-                    <a class="nav-link" asp-area="Admin" asp-controller="Room" asp-action="Index">Rooms</a>
-                    <a class="nav-link" asp-area="Admin" asp-controller="Gallery" asp-action="Property">House Gallery</a>
-                    <a class="nav-link" asp-area="Admin" asp-controller="Availability" asp-action="Index">@KeinishkataKushta.Infrastructure.SiteText.T(Context, "Availability")</a>
-                    <a class="nav-link" asp-area="Admin" asp-controller="ContactMessages" asp-action="Index">Contact Messages</a>
+                <button class="navbar-toggler" type="button" hidden data-admin-menu-toggle
+                        data-bs-toggle="collapse" data-bs-target="#admin-navigation"
+                        aria-controls="admin-navigation" aria-expanded="false" aria-label="@AdminText.Get("AdminMenu")">
+                    <span class="navbar-toggler-icon" aria-hidden="true"></span>
+                    <span class="small">@AdminText.Get("AdminMenu")</span>
+                </button>
+                <div id="admin-navigation" class="navbar-collapse admin-navigation">
+                    <ul class="navbar-nav me-auto">
+                        <li class="nav-item"><a class="nav-link @(Current("Home") ? "active" : null)" aria-current="@CurrentLocation("Home")" asp-area="Admin" asp-controller="Home" asp-action="Index">@AdminText.Get("Dashboard")</a></li>
+                        <li class="nav-item"><a class="nav-link @(Current("Room") ? "active" : null)" aria-current="@CurrentLocation("Room")" asp-area="Admin" asp-controller="Room" asp-action="Index">@AdminText.Get("Rooms")</a></li>
+                        <li class="nav-item"><a class="nav-link @(Current("Gallery") ? "active" : null)" aria-current="@CurrentLocation("Gallery")" asp-area="Admin" asp-controller="Gallery" asp-action="Property">@AdminText.Get("HouseGallery")</a></li>
+                        <li class="nav-item"><a class="nav-link @(Current("Availability") ? "active" : null)" aria-current="@CurrentLocation("Availability")" asp-area="Admin" asp-controller="Availability" asp-action="Index">@AdminText.Get("Availability")</a></li>
+                        <li class="nav-item"><a class="nav-link @(Current("ContactMessages") ? "active" : null)" aria-current="@CurrentLocation("ContactMessages")" asp-area="Admin" asp-controller="ContactMessages" asp-action="Index">@AdminText.Get("Inquiries")</a></li>
+                    </ul>
+                    <div class="admin-account d-flex flex-wrap align-items-center gap-2 text-white">
+                        <partial name="_LanguageSelector" />
+                        <span class="small admin-identity admin-wrap">@User.Identity.Name</span>
+                        <form asp-area="Admin" asp-controller="Account" asp-action="Logout" method="post">
+                            @Html.AntiForgeryToken()
+                            <button type="submit" class="btn btn-sm btn-outline-light">@AdminText.Get("Logout")</button>
+                        </form>
+                    </div>
                 </div>
-                <div class="d-flex align-items-center gap-3 text-white">
-                    <span class="small">@User.Identity.Name</span>
-                    <form asp-area="Admin" asp-controller="Account" asp-action="Logout" method="post">
-                        @Html.AntiForgeryToken()
-                        <button type="submit" class="btn btn-sm btn-outline-light">Изход</button>
-                    </form>
-                </div>
+            }
+            else
+            {
+                <partial name="_LanguageSelector" />
             }
         </div>
     </nav>
@@ -38,6 +62,7 @@
     </main>
 
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/admin.js" asp-append-version="true"></script>
     @RenderSection("Scripts", required: false)
 </body>
 </html>

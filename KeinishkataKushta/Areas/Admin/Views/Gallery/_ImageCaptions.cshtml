@@ -8,14 +8,14 @@
         <input type="hidden" name="roomId" value="@Model.RoomId" />
     }
     <div class="mb-2">
-        <label for="caption-bg-@Model.Id" class="form-label small">Caption (Bulgarian)</label>
+        <label for="caption-bg-@Model.Id" class="form-label small">@AdminText.Get("CaptionBg")</label>
         <input asp-for="Caption" id="caption-bg-@Model.Id" class="form-control form-control-sm" maxlength="500" />
         <span asp-validation-for="Caption" class="text-danger small"></span>
     </div>
     <div class="mb-2">
-        <label for="caption-en-@Model.Id" class="form-label small">Caption (English)</label>
+        <label for="caption-en-@Model.Id" class="form-label small">@AdminText.Get("CaptionEn")</label>
         <input asp-for="CaptionEn" id="caption-en-@Model.Id" class="form-control form-control-sm" maxlength="500" />
         <span asp-validation-for="CaptionEn" class="text-danger small"></span>
     </div>
-    <button type="submit" class="btn btn-sm btn-outline-primary">Save captions</button>
+    <button type="submit" class="btn btn-sm btn-outline-primary">@AdminText.Get("SaveCaptions")</button>
 </form>

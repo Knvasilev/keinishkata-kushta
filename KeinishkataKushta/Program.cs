@@ -2,6 +2,7 @@ using System.Threading.RateLimiting;
 using KeinishkataKushta.Data;
 using KeinishkataKushta.Data.Entities;
 using KeinishkataKushta.Infrastructure;
+using KeinishkataKushta.Web.Areas.Admin;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.RateLimiting;
@@ -15,7 +16,7 @@ public class Program
     {
         var builder = WebApplication.CreateBuilder(args);
 
-        builder.Services.AddControllersWithViews();
+        builder.Services.AddControllersWithViews().AddAdminLocalization();
 
         builder.Services
             .AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
@@ -42,6 +43,8 @@ public class Program
         builder.Services.AddRateLimiter(options =>
         {
             options.RejectionStatusCode = StatusCodes.Status429TooManyRequests;
+            options.OnRejected = (context, _) => new ValueTask(
+                AdminLocalization.WriteMessage(context.HttpContext, "LoginRateLimit"));
             options.AddPolicy("admin-login", context =>
                 RateLimitPartition.GetFixedWindowLimiter(
                     context.Connection.RemoteIpAddress?.ToString() ?? "unknown",
@@ -79,6 +82,7 @@ public class Program
         app.UseStaticFiles();
 
         app.UseRouting();
+        app.UseAdminLocalization();
         app.UseRateLimiter();
         app.UseAuthentication();
         app.UseAuthorization();

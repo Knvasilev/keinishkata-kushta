@@ -29,7 +29,7 @@ dotnet ef database update --project .\KeinishkataKushta.Data --startup-project .
 If the CLI tool is not installed:
 
 ```powershell
-dotnet tool install --global dotnet-ef --version 8.0.11
+dotnet tool install --global dotnet-ef --version 10.0.16
 ```
 
 ## Verification

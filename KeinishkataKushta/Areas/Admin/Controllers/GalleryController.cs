@@ -54,12 +54,12 @@ namespace KeinishkataKushta.Web.Areas.Admin.Controllers
             var error = GetUploadError(model.Files);
             if (!ModelState.IsValid || error != null)
             {
-                TempData["Err"] = error ?? "Each caption must be no more than 500 characters.";
+                TempData["Err"] = error ?? AdminText.Get("CaptionLength");
                 return RedirectToAction(nameof(Property));
             }
 
             await SaveUploadsAsync(model.Files, null, model.Caption, model.CaptionEn, false);
-            TempData["Ok"] = $"Uploaded {model.Files.Count} photo(s).";
+            TempData["Ok"] = AdminText.Get("UploadCount", model.Files.Count);
             return RedirectToAction(nameof(Property));
         }
 
@@ -132,7 +132,7 @@ namespace KeinishkataKushta.Web.Areas.Admin.Controllers
             var error = GetUploadError(model.Files);
             if (!ModelState.IsValid || error != null)
             {
-                TempData["Err"] = error ?? "Please check the room and caption (maximum 500 characters).";
+                TempData["Err"] = error ?? AdminText.Get("UploadRoomInvalid");
                 return RedirectToAction(nameof(Index), new { roomId = model.RoomId });
             }
 
@@ -140,7 +140,7 @@ namespace KeinishkataKushta.Web.Areas.Admin.Controllers
             if (!roomExists) return NotFound();
 
             await SaveUploadsAsync(model.Files, model.RoomId, model.Caption, model.CaptionEn, model.IsCover);
-            TempData["Ok"] = $"Uploaded {model.Files.Count} photo(s).";
+            TempData["Ok"] = AdminText.Get("UploadCount", model.Files.Count);
 
             return RedirectToAction(nameof(Index), new { roomId = model.RoomId });
         }
@@ -148,16 +148,16 @@ namespace KeinishkataKushta.Web.Areas.Admin.Controllers
         private static string? GetUploadError(IReadOnlyCollection<IFormFile>? files)
         {
             if (files == null || files.Count == 0)
-                return "Please choose at least one image file.";
+                return AdminText.Get("UploadSelect");
             if (files.Count > 20)
-                return "Please upload no more than 20 photos at a time.";
+                return AdminText.Get("UploadLimit");
 
             foreach (var file in files)
             {
                 if (!AllowedExt.Contains(Path.GetExtension(file.FileName)))
-                    return "Only JPG, PNG, and WEBP images are allowed. No photos were uploaded.";
+                    return AdminText.Get("UploadFormat");
                 if (file.Length == 0 || file.Length > 5 * 1024 * 1024)
-                    return "Each image must be between 1 byte and 5 MB. No photos were uploaded.";
+                    return AdminText.Get("UploadSize");
             }
 
             return null;
@@ -253,7 +253,7 @@ namespace KeinishkataKushta.Web.Areas.Admin.Controllers
                 images[index].SortOrder = index;
 
             await _db.SaveChangesAsync();
-            TempData["Ok"] = $"Photo moved to position {position}.";
+            TempData["Ok"] = AdminText.Get("PhotoMoved", position);
             return roomId.HasValue
                 ? RedirectToAction(nameof(Index), new { roomId })
                 : RedirectToAction(nameof(Property));
@@ -265,7 +265,7 @@ namespace KeinishkataKushta.Web.Areas.Admin.Controllers
         {
             if (!ModelState.IsValid)
             {
-                TempData["Err"] = "Each caption must be no more than 500 characters.";
+                TempData["Err"] = AdminText.Get("CaptionLength");
                 return model.RoomId.HasValue
                     ? RedirectToAction(nameof(Index), new { roomId = model.RoomId })
                     : RedirectToAction(nameof(Property));
@@ -278,13 +278,81 @@ namespace KeinishkataKushta.Web.Areas.Admin.Controllers
             image.Caption = string.IsNullOrWhiteSpace(model.Caption) ? null : model.Caption.Trim();
             image.CaptionEn = string.IsNullOrWhiteSpace(model.CaptionEn) ? null : model.CaptionEn.Trim();
             await _db.SaveChangesAsync();
-            TempData["Ok"] = "Photo captions saved.";
+            TempData["Ok"] = AdminText.Get("CaptionsSaved");
             return model.RoomId.HasValue
                 ? RedirectToAction(nameof(Index), new { roomId = model.RoomId })
                 : RedirectToAction(nameof(Property));
         }
 
 
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> SaveCaptions(GalleryCaptionBatchViewModel model)
+        {
+            if (model.Rows == null || model.Rows.Count == 0 ||
+                model.Rows.Select(row => row.Id).Distinct().Count() != model.Rows.Count)
+                return BadRequest();
+
+            var ids = model.Rows.Select(row => row.Id).ToList();
+            var validIds = await _db.GalleryImages.AsNoTracking()
+                .Where(image => image.RoomId == model.RoomId && ids.Contains(image.Id))
+                .Select(image => image.Id).ToListAsync();
+            if (validIds.Count != ids.Count) return BadRequest();
+
+            foreach (var row in model.Rows)
+                if (new[] { row.Caption, row.CaptionEn, row.OriginalCaption, row.OriginalCaptionEn }
+                    .Any(value => value?.Length > 500))
+                    ModelState.AddModelError("", AdminText.Get("CaptionRowLength", row.Id));
+            if (!ModelState.IsValid) return await CaptionErrors(model);
+
+            var changedPhotos = 0;
+            await using (var transaction = await _db.Database.BeginTransactionAsync())
+            {
+                foreach (var row in model.Rows)
+                {
+                    var changed = false;
+                    foreach (var english in new[] { false, true })
+                    {
+                        var original = english ? row.OriginalCaptionEn : row.OriginalCaption;
+                        var value = CleanCaption(english ? row.CaptionEn : row.Caption);
+                        if (value == CleanCaption(original)) continue;
+                        var query = _db.GalleryImages.Where(image => image.Id == row.Id && image.RoomId == model.RoomId);
+                        // Compare the edited field only, preserving unrelated concurrent edits.
+                        var affected = english
+                            ? await query.Where(image => image.CaptionEn == original ||
+                                (original == null && image.CaptionEn == ""))
+                                .ExecuteUpdateAsync(setters => setters.SetProperty(image => image.CaptionEn, value))
+                            : await query.Where(image => image.Caption == original ||
+                                (original == null && image.Caption == ""))
+                                .ExecuteUpdateAsync(setters => setters.SetProperty(image => image.Caption, value));
+                        if (affected != 1)
+                        {
+                            await transaction.RollbackAsync();
+                            ModelState.AddModelError("", AdminText.Get("CaptionConflict", row.Id));
+                            return await CaptionErrors(model);
+                        }
+                        changed = true;
+                    }
+                    if (changed) changedPhotos++;
+                }
+                await transaction.CommitAsync();
+            }
+            TempData["Ok"] = changedPhotos == 0 ? AdminText.Get("NoCaptionChanges") : AdminText.Get("CaptionSaveCount", changedPhotos);
+            return model.RoomId.HasValue
+                ? RedirectToAction(nameof(Index), new { roomId = model.RoomId })
+                : RedirectToAction(nameof(Property));
+        }
+
+        private static string? CleanCaption(string? value) => string.IsNullOrWhiteSpace(value) ? null : value.Trim();
+
+        private async Task<IActionResult> CaptionErrors(GalleryCaptionBatchViewModel model)
+        {
+            ViewData["CaptionDraft"] = model;
+            var result = model.RoomId.HasValue ? await Index(model.RoomId.Value) : await Property();
+            if (result is ViewResult view) view.ViewName = model.RoomId.HasValue ? "Index" : "Property";
+            return result;
+        }
 
         // POST: /Admin/Gallery/Delete
         [HttpPost]

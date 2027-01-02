@@ -1,0 +1,10 @@
+@model KeinishkataKushta.Web.Areas.Admin.Models.RoomListItemViewModel
+@if (!string.IsNullOrWhiteSpace(Model.CoverFileName))
+{
+    <img class="admin-room-cover" src="~/uploads/rooms/@Model.Id/@Model.CoverFileName" alt="@AdminText.Get("RoomCoverAlt", Model.Name)"
+         loading="lazy" decoding="async" width="100" height="60" />
+}
+else
+{
+    <span class="text-muted">@AdminText.Get("RoomNoCover")</span>
+}

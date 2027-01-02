@@ -1,53 +1,56 @@
 ﻿@model IEnumerable<KeinishkataKushta.Web.Areas.Admin.Models.RoomListItemViewModel>
+@{
+    ViewData["Title"] = AdminText.Get("Rooms");
+}
 
-<h1>Rooms</h1>
+<h1>@ViewData["Title"]</h1>
+<p><a class="btn btn-primary" asp-action="Create">@AdminText.Get("CreateRoom")</a></p>
 
-<p>
-	<a asp-area="Admin" asp-controller="Room" asp-action="Create">Create room</a>
-
-</p>
-
-<table class="table">
-	<thead>
-		<tr>
-			<th>Id</th>
-			<th>Name</th>
-			<th>Slug</th>
-			<th>Capacity</th>
-			<th>Price (EUR)</th>
-			<th>Published</th>
-			<th>Cover</th>
-			<th></th>
-
-		</tr>
-	</thead>
-	<tbody>
-		@foreach (var r in Model)
-		{
-			<tr>
-				<td>@r.Id</td>
-				<td>@r.Name</td>
-				<td style="width:110px">
-					@if (!string.IsNullOrWhiteSpace(r.CoverFileName))
-					{
-						<img src="~/uploads/rooms/@r.Id/@r.CoverFileName"
-							 loading="lazy" decoding="async" style="width:100px;height:60px;object-fit:cover;border-radius:6px;" />
-					}
-					else
-					{
-						<span class="text-muted">No cover</span>
-					}
-				</td>
-				<td>@r.Slug</td>
-				<td>@r.Capacity</td>
-				<td>@r.PricePerNight.ToString("0.00") €</td>
-				<td>@r.IsPublished</td>
-				<td>
-					<a asp-area="Admin" asp-controller="Room" asp-action="Edit" asp-route-id="@r.Id">Edit</a> |
-					<a asp-area="Admin" asp-controller="Room" asp-action="Delete" asp-route-id="@r.Id">Delete</a>
-					<a asp-area="Admin" asp-controller="Gallery" asp-action="Index" asp-route-roomId="@r.Id">Gallery</a> |
-				</td>
-			</tr>
-		}
-	</tbody>
-</table>
+@if (!Model.Any())
+{
+    <p>@AdminText.Get("RoomEmpty")</p>
+}
+else
+{
+    <div class="admin-record-table admin-room-table">
+        <table class="table align-middle">
+            <thead>
+                <tr>
+                    <th scope="col">@AdminText.Get("Identifier")</th>
+                    <th scope="col">@AdminText.Get("Name")</th>
+                    <th scope="col">@AdminText.Get("RoomCover")</th>
+                    <th scope="col">@AdminText.Get("RoomSlug")</th>
+                    <th scope="col">@AdminText.Get("RoomCapacity")</th>
+                    <th scope="col">@AdminText.Get("RoomPrice")</th>
+                    <th scope="col">@AdminText.Get("RoomPublished")</th>
+                    <th scope="col">@AdminText.Get("Actions")</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var room in Model)
+                {
+                    <tr data-record-id="@room.Id">
+                        <td>@room.Id</td>
+                        <th scope="row" class="admin-wrap">@room.Name</th>
+                        <td>
+                            <partial name="_RecordCover" model="room" />
+                        </td>
+                        <td class="admin-wrap">@room.Slug</td>
+                        <td>@room.Capacity</td>
+                        <td class="text-nowrap">@room.PricePerNight.ToString("0.00") €</td>
+                        <td>@AdminText.Get(room.IsPublished ? "Yes" : "No")</td>
+                        <td>
+                            <partial name="_RecordActions" model="room" />
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+    <ul class="admin-record-cards admin-room-cards list-unstyled">
+        @foreach (var room in Model)
+        {
+            <partial name="_RecordCard" model="room" />
+        }
+    </ul>
+}

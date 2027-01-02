@@ -12,11 +12,13 @@ booking service. No guest database, admin account, or runtime uploads are includ
 - Bulgarian and English public interface with a responsive layout.
 - Room listings, euro prices, room details, and cover-image management.
 - Room and property galleries with click/swipe navigation and lazy-loaded images.
-- Nearby attractions and a contact form that stores enquiries for the admin.
+- A bilingual [nearby places guide with photographs and driving directions](docs/NEARBY-PLACES-PHASE42.md) and a contact form that stores enquiries for the admin.
 - Whole-property availability with in-place month navigation using AJAX.
 - Admin login with hashed passwords, cookie authentication, login rate limiting,
   failed-attempt lockout, and antiforgery-protected form submissions.
-- Admin management of rooms, gallery images, contact messages, and blocked dates.
+- Bulgarian-default admin interface with an independent, persistent BG/EN selector.
+  See the [admin localization guide](ARCHITECTURE.md#administration-localization-phase-03).
+- Admin management of rooms, gallery images, enquiries, and blocked dates.
 - Batch uploads for room and property galleries: up to 20 photos, 5 MB each.
 - Numbered photo ordering for both galleries; room-card covers are selected separately.
 - Editable English room names, descriptions, and photo captions alongside the original content.
@@ -44,8 +46,8 @@ migrations. The web project owns controllers, view models, views, and static ass
 
 ## Stack and Structure
 
-- C# / .NET 8, ASP.NET Core MVC, Razor
-- EF Core 8 with SQL Server / LocalDB
+- C# / .NET 10 LTS, ASP.NET Core MVC, Razor
+- EF Core 10 with SQL Server / LocalDB
 - Bootstrap, CSS, JavaScript; jQuery validation for forms
 - Dependency-free Node.js interaction tests and a .NET console test harness
 
@@ -94,7 +96,7 @@ keinishkata-kushta/
 
 ## Run Locally
 
-Prerequisites: .NET 8 SDK and SQL Server. The simplest setup is Windows with SQL
+Prerequisites: a current .NET 10 SDK and SQL Server. The simplest setup is Windows with SQL
 Server Express LocalDB installed. Node.js with the built-in test runner is needed
 only for the JavaScript tests.
 
@@ -134,9 +136,14 @@ stored in the database; the application does not currently send enquiry emails.
 From the solution folder:
 
 ```powershell
-dotnet run --project .\tests\Availability.Tests\Availability.Tests.csproj
-dotnet run --project .\tests\GalleryUpload.Tests\GalleryUpload.Tests.csproj
-node --test .\tests\availability-navigation.test.cjs .\tests\gallery-interaction.test.cjs
+dotnet restore .\KeinishkataKushta.sln
+dotnet restore .\tests\Availability.Tests\Availability.Tests.csproj
+dotnet restore .\tests\GalleryUpload.Tests\GalleryUpload.Tests.csproj
+dotnet build .\KeinishkataKushta.sln --no-restore -m:1 -v:minimal
+dotnet build .\KeinishkataKushta.sln --no-restore -c Release -m:1 -v:minimal
+dotnet run --project .\tests\Availability.Tests\Availability.Tests.csproj --no-restore
+dotnet run --project .\tests\GalleryUpload.Tests\GalleryUpload.Tests.csproj --no-restore
+node --test tests/*.test.cjs
 ```
 
 The .NET checks cover date boundaries, overlap rules, SQL translation, model and
@@ -170,3 +177,7 @@ Social icons are from Bootstrap Icons (MIT); source and license details are in
 Guest-house branding and photographs are project-specific assets. Their inclusion
 does not grant permission to reuse them. No open-source license has been selected
 for the original project code; third-party components retain their own licenses.
+
+The six attraction photographs have individual reuse terms. The
+[photograph register](docs/NEARBY-PLACES-PHASE42.md) and the credits on `/Places`
+identify the source, photographer, adaptation and licence for each.
