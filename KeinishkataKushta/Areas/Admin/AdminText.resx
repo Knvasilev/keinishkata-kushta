@@ -177,4 +177,5 @@
   <data name="ValidationRequired" xml:space="preserve"><value>Попълнете полето „{0}“.</value></data>
   <data name="WholeHouse" xml:space="preserve"><value>Цялата къща</value></data>
   <data name="Yes" xml:space="preserve"><value>Да</value></data>
+  <data name="AdminMenu" xml:space="preserve"><value>Меню</value></data>
 </root>

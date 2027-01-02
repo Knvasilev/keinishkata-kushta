@@ -1,0 +1,10 @@
+@model KeinishkataKushta.Data.Entities.ContactMessage
+<div class="admin-actions">
+    <a class="btn btn-sm btn-outline-primary" asp-area="Admin" asp-controller="ContactMessages"
+       asp-action="Details" asp-route-id="@Model.Id">@AdminText.Get("Details")</a>
+    <form asp-area="Admin" asp-controller="ContactMessages" asp-action="Delete" asp-route-id="@Model.Id"
+          method="post" data-admin-confirm="@AdminText.Get("DeleteInquiryConfirm")">
+        @Html.AntiForgeryToken()
+        <button type="submit" class="btn btn-sm btn-outline-danger">@AdminText.Get("Delete")</button>
+    </form>
+</div>

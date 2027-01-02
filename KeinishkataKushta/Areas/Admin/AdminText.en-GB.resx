@@ -177,4 +177,5 @@
   <data name="ValidationRequired" xml:space="preserve"><value>Complete the {0} field.</value></data>
   <data name="WholeHouse" xml:space="preserve"><value>Whole house</value></data>
   <data name="Yes" xml:space="preserve"><value>Yes</value></data>
+  <data name="AdminMenu" xml:space="preserve"><value>Menu</value></data>
 </root>

@@ -232,6 +232,176 @@ internal static class AdminLocalizationChecks
             && !await db.ContactMessages.AnyAsync(item => item.Id == savedInquiry.Id), "Inquiry deletion still requires antiforgery.");
     }
 
+    public static async Task ResponsiveInquiries()
+    {
+        await using var fixture = await Fixture.Create();
+        await fixture.SignIn();
+        using var scope = fixture.Services.CreateScope();
+        var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+        var earlier = new ContactMessage { Name = "Example <visitor>", Email = "long-" + new string('a', 65) + "@example.test",
+            Message = "Full private fixture message", CreatedUtc = new DateTime(2026, 1, 2, 14, 30, 0, DateTimeKind.Utc) };
+        var later = new ContactMessage { Name = "Later inquiry", Email = "later@example.test", Phone = "+359 88 000 0000",
+            Message = "Second fixture", CreatedUtc = new DateTime(2026, 7, 2, 14, 30, 0, DateTimeKind.Utc), IsProcessed = true };
+        db.ContactMessages.AddRange(earlier, later);
+        await db.SaveChangesAsync();
+        foreach (var culture in new[] { "bg-BG", "en-GB" })
+        {
+            fixture.Cookies[AdminLocalization.CookieName] = culture;
+            using var language = new ResourceCulture(culture);
+            var page = await fixture.Get("/Admin/ContactMessages");
+            Check(page.Status == 200, "Inquiry list renders.");
+            foreach (var message in new[] { earlier, later })
+            {
+                var (table, card) = Representations(page, message.Id);
+                var sent = InquiryTime.InSofia(message.CreatedUtc);
+                foreach (var representation in new[] { table, card })
+                {
+                    foreach (var value in new[] { message.Name, message.Email, message.Phone ?? "-",
+                        sent.ToString("g"), sent.ToString("O"), AdminText.Get(message.IsProcessed ? "InquiryProcessed" : "InquiryNew"),
+                        $"/Admin/ContactMessages/Details/{message.Id}", $"/Admin/ContactMessages/Delete/{message.Id}",
+                        AdminText.Get("DeleteInquiryConfirm") })
+                        Check(representation.Contains(value), $"Missing inquiry record field/action: {value}");
+                    Check(representation.Contains("method=\"post\"") && representation.Contains("name=\"__RequestVerificationToken\"")
+                        && !representation.Contains(message.Message), "Deletion is a protected POST; messages remain in details.");
+                }
+                foreach (var key in new[] { "InquirySent", "InquiryStatus", "InquiryEmail", "InquiryPhone" })
+                    Check(card.Contains(AdminText.Get(key)), "Mobile fields have localized visible labels.");
+            }
+            Check(RecordsInOrder(page, "tr", later.Id, earlier.Id) && RecordsInOrder(page, "li", later.Id, earlier.Id),
+                "Both representations preserve newest-first order.");
+            Check(page.Raw.Contains("Example &lt;visitor&gt;") && !page.Raw.Contains("Example <visitor>"), "Both representations encode submitted names.");
+            CheckUniqueIds(page);
+        }
+    }
+
+    public static async Task ResponsiveRoomsAndAvailability()
+    {
+        await using var fixture = await Fixture.Create();
+        await fixture.SignIn();
+        using var scope = fixture.Services.CreateScope();
+        var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+        var room = new Room { Name = "Просторен апартамент с две спални", Slug = "long-" + new string('x', 60),
+            Description = "Fixture", Capacity = 5, PricePerNight = 123.45m, IsPublished = true };
+        var missingCover = new Room { Name = "Other room", Slug = "other", Description = "Fixture", Capacity = 2, PricePerNight = 60 };
+        db.Rooms.AddRange(room, missingCover);
+        await db.SaveChangesAsync();
+        db.GalleryImages.Add(new GalleryImage { RoomId = room.Id, FileName = "fixture.jpg", IsCover = true });
+        await db.SaveChangesAsync();
+        var arrival = AvailabilityCalendar.Today().AddDays(3);
+        var departure = arrival.AddDays(2);
+        const string roomsUsed = "Example whole property";
+        await db.Database.ExecuteSqlInterpolatedAsync(
+            $"INSERT INTO AvailabilityBlocks (Arrival, Departure, Kind, RoomsUsed, Version) VALUES ({arrival}, {departure}, {0}, {roomsUsed}, {new byte[8]})");
+        var block = await db.AvailabilityBlocks.SingleAsync();
+        foreach (var culture in new[] { "bg-BG", "en-GB" })
+        {
+            fixture.Cookies[AdminLocalization.CookieName] = culture;
+            using var language = new ResourceCulture(culture);
+            var rooms = await fixture.Get("/Admin/Room");
+            foreach (var record in new[] { room, missingCover })
+            {
+                var (table, card) = Representations(rooms, record.Id);
+                foreach (var representation in new[] { table, card })
+                {
+                    foreach (var value in new[] { record.Name, record.Slug, record.Capacity.ToString(),
+                        record.PricePerNight.ToString("0.00") + " €", AdminText.Get(record.IsPublished ? "Yes" : "No"),
+                        $"/Admin/Room/Edit/{record.Id}", $"/Admin/Room/Delete/{record.Id}", $"/Admin/Gallery?roomId={record.Id}" })
+                        Check(representation.Contains(value), $"Missing room record field/action: {value}");
+                    Check(representation.Contains(record == room ? $"/uploads/rooms/{room.Id}/fixture.jpg" : AdminText.Get("RoomNoCover")),
+                        "Cover and missing-cover fallback match.");
+                }
+                foreach (var key in new[] { "Identifier", "RoomSlug", "RoomCapacity", "RoomPrice", "RoomPublished", "RoomCover" })
+                    Check(card.Contains(AdminText.Get(key)), "Mobile room fields have localized labels.");
+            }
+            Check(RecordsInOrder(rooms, "tr", missingCover.Id, room.Id) && RecordsInOrder(rooms, "li", missingCover.Id, room.Id),
+                "Both room representations preserve order.");
+            CheckUniqueIds(rooms);
+            var availability = await fixture.Get("/Admin/Availability?history=true");
+            var (tableBlock, cardBlock) = Representations(availability, block.Id);
+            foreach (var representation in new[] { tableBlock, cardBlock })
+                foreach (var value in new[] { roomsUsed, arrival.ToString("d"), departure.ToString("d"),
+                    AdminText.Get("AvailabilityReservation"), $"/Admin/Availability/Edit/{block.Id}", $"/Admin/Availability/Delete/{block.Id}" })
+                    Check(representation.Contains(value), $"Missing availability field/action: {value}");
+            foreach (var key in new[] { "AvailabilityArrival", "AvailabilityDeparture", "AvailabilityKind",
+                "AvailabilityRoomsUsed" })
+                Check(cardBlock.Contains(AdminText.Get(key)), "Mobile availability fields have localized labels.");
+            foreach (var value in new[] { "history=true", "/Admin/Availability/Create", "href=\"/Availability\"",
+                AdminText.Get("AvailabilityUpcoming"), AdminText.Get("AvailabilityHistory"), AdminText.Get("AvailabilityAdminNote") })
+                Check(availability.Html.Contains(value), "Availability filters, public link and explanatory note remain.");
+            CheckUniqueIds(availability);
+        }
+    }
+
+    public static async Task ResponsiveNavigationAndGallery()
+    {
+        await using var fixture = await Fixture.Create();
+        var login = await fixture.Get("/Admin/Account/Login");
+        Check(login.Html.Contains("/Admin/Language/Set") && !login.Html.Contains("data-admin-menu-toggle"), "Anonymous language control remains available.");
+        await fixture.SignIn();
+        using var scope = fixture.Services.CreateScope();
+        var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+        foreach (var culture in new[] { "bg-BG", "en-GB" })
+        {
+            fixture.Cookies[AdminLocalization.CookieName] = culture;
+            using var language = new ResourceCulture(culture);
+            var empty = await fixture.Get("/Admin/ContactMessages");
+            Check(empty.Html.Contains(AdminText.Get("InquiryEmpty")) && !empty.Html.Contains("admin-record-cards"), "Empty state is rendered once.");
+            Check(empty.Html.Contains("aria-controls=\"admin-navigation\"") && empty.Html.Contains("aria-expanded=\"false\"")
+                && empty.Html.Contains("aria-label=\"" + AdminText.Get("AdminMenu") + "\"")
+                && empty.Html.Contains("id=\"admin-navigation\" class=\"navbar-collapse admin-navigation\"")
+                && empty.Html.Contains("aria-current=\"page\"") && empty.Html.Contains("/Admin/Account/Logout"),
+                "Localized toggle, no-JS-visible links, active section and logout remain present.");
+            Check(Regex.IsMatch(empty.Raw, "<form[^>]*action=\"/Admin/Account/Logout\"[^>]*method=\"post\"|<form[^>]*method=\"post\"[^>]*action=\"/Admin/Account/Logout\""),
+                "Logout remains POST.");
+            CheckUniqueIds(empty);
+        }
+        db.GalleryImages.Add(new GalleryImage { FileName = "fixture.jpg", Caption = "Fixture", SortOrder = 1 });
+        await db.SaveChangesAsync();
+        var gallery = await fixture.Get("/Admin/Gallery/Property");
+        Check(gallery.Status == 200 && Regex.Matches(gallery.Raw, "id=\"caption-batch\"").Count == 1
+            && Regex.Matches(gallery.Raw, "data-caption-row").Count == 1
+            && gallery.Raw.Contains("form=\"caption-batch\"") && gallery.Raw.Contains("Rows[0].Caption")
+            && gallery.Html.Contains("/Admin/Gallery/SetPosition") && gallery.Html.Contains("/Admin/Gallery/DeleteProperty"),
+            "Gallery caption form and separate management actions remain single-instance.");
+        CheckUniqueIds(gallery);
+    }
+
+    private static (string Table, string Card) Representations(Response page, int id)
+    {
+        Check(page.Status == 200, "Responsive list renders.");
+        string Match(string tag)
+        {
+            var matches = Regex.Matches(page.Html, $@"<{tag}\b[^>]*data-record-id=""{id}""[^>]*>[\s\S]*?</{tag}>");
+            Check(matches.Count == 1, $"Expected exactly one {tag} for {id}.");
+            return matches[0].Value;
+        }
+        return (Match("tr"), Match("li"));
+    }
+
+    private static bool RecordsInOrder(Response page, string tag, int first, int second)
+    {
+        var ids = Regex.Matches(page.Html, $@"<{tag}\b[^>]*data-record-id=""(\d+)""").Select(match => int.Parse(match.Groups[1].Value)).ToArray();
+        return ids.SequenceEqual(new[] { first, second });
+    }
+
+    private static void CheckUniqueIds(Response page)
+    {
+        var ids = Regex.Matches(page.Raw, @"\sid=""([^""]+)""").Select(match => match.Groups[1].Value).ToArray();
+        Check(ids.Distinct().Count() == ids.Length, "Rendered page has no duplicate HTML IDs.");
+    }
+
+    private sealed class ResourceCulture : IDisposable
+    {
+        private readonly CultureInfo previous = CultureInfo.CurrentCulture;
+        private readonly CultureInfo previousUi = CultureInfo.CurrentUICulture;
+        public ResourceCulture(string culture) => CultureInfo.CurrentCulture = CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo(culture);
+        public void Dispose()
+        {
+            CultureInfo.CurrentCulture = previous;
+            CultureInfo.CurrentUICulture = previousUi;
+        }
+    }
+
     public static Task SofiaTransitions()
     {
         var cases = new (DateTime Utc, int Hour, int Offset)[]

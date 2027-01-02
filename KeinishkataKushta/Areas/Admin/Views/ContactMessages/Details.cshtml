@@ -22,15 +22,15 @@
             <dd class="col-sm-9"><time datetime="@sent.ToString("O")">@sent.ToString("g")</time></dd>
 
             <dt class="col-sm-3">@AdminText.Get("Name")</dt>
-            <dd class="col-sm-9 text-break">@Model.Name</dd>
+            <dd class="col-sm-9 admin-wrap">@Model.Name</dd>
 
             <dt class="col-sm-3">@AdminText.Get("InquiryEmail")</dt>
-            <dd class="col-sm-9 text-break">
+            <dd class="col-sm-9 admin-wrap">
                 <a href="mailto:@Model.Email">@Model.Email</a>
             </dd>
 
             <dt class="col-sm-3">@AdminText.Get("InquiryPhone")</dt>
-            <dd class="col-sm-9">
+            <dd class="col-sm-9 admin-wrap">
                 @if (string.IsNullOrWhiteSpace(Model.Phone))
                 {
                     <span class="text-muted">-</span>
@@ -54,7 +54,7 @@
             </dd>
 
             <dt class="col-sm-3">@AdminText.Get("InquiryMessage")</dt>
-            <dd class="col-sm-9 text-break" style="white-space: pre-line;">@Model.Message</dd>
+            <dd class="col-sm-9 admin-wrap" style="white-space: pre-line;">@Model.Message</dd>
         </dl>
     </div>
 </div>

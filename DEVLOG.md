@@ -1,5 +1,81 @@
 # Development log
 
+## 2026-12-31 - Phase 2 owner acceptance and local commit approval
+
+The owner reported completing manual functional and visual verification of the
+administration panel and accepted the tested functionality, responsive layouts
+and MOB-01 through MOB-04 resolution. Accepted cards below 992px for inquiries
+and availability, cards below 1200px for rooms and collapsible navigation below
+1200px. The owner explicitly approved one local commit with the message
+`fix(admin): improve responsive layout and mobile usability`, without push or
+Phase 3 work.
+
+Pre-commit inventory matched the approved 20 modified and 13 new files
+exactly, starting from `fc4e0688909d8f1d362933df3800e22f047c7b01` on
+`feature/website-redesign` with an empty index. No public source, production
+controllers, entities, migrations or dependency changes were present. The
+test-only preview was inspected: a separate harness, loopback host, in-memory
+SQLite, synthetic records/images, disposable filesystem and browser profile;
+no production startup or persistent data access. Screenshots, build outputs,
+local configuration, credentials and runtime uploads are excluded from the
+approved file inventory.
+
+Accepted implementation evidence: Debug and Release builds with zero warnings
+or errors; **97/97** automated checks (15 Availability, 44 GalleryUpload/MVC,
+38 Node) including six additional checks; **184/184** Microsoft Edge layout
+cases and 20 synthetic screenshots. Chrome headless initialization did not
+succeed. No independently verified physical-device, screen-reader or actual
+browser zoom coverage is inferred from owner acceptance. Real SQL Server
+staging, production infrastructure, backups/recovery and outstanding security
+audit requirements remain open. See
+[Responsive administration](docs/ADMIN-RESPONSIVENESS.md).
+
+Acceptance-session verification was repeated against the prepared, uncommitted
+worktree. An incomplete local NuGet restore initially prevented compilation;
+restoring the existing versions from the local package cache resolved it without
+dependency changes. Debug and Release solution builds and both standalone
+harness builds passed with zero warnings/errors. Availability **15/15**,
+GalleryUpload/MVC **44/44** and Node **38/38** passed (**97/97**); the installed
+Microsoft Edge suite passed **184/184** with no failures and generated 20
+synthetic screenshots in ignored output. No Chrome rerun was performed.
+`git diff --check` passed. Staging the exact approved inventory failed because
+the session has read-only access to `.git` (`index.lock`: permission denied).
+HEAD and the empty index remained unchanged; the approved local commit and
+post-commit verification are therefore pending. No push, production startup,
+existing database access or persistent upload operations were performed.
+
+## 2026-12-28 - Phase 2 responsive administration and mobile usability
+
+Started on `feature/website-redesign` at
+`fc4e0688909d8f1d362933df3800e22f047c7b01` with clean worktree/index and no
+local difference from the tracking ref. Implemented the approved MOB-01 through
+MOB-04 scope: native desktop tables plus mobile inquiry, availability and room
+cards; typed actions/content partials; Bootstrap collapse with progressive
+enhancement, localized Menu and focus recovery; limited responsive changes to
+the inquiry details, availability forms, login/setup and gallery layout.
+Inquiries/availability switch to tables at 992px, rooms and navigation at
+1200px. Preserved shared data, localized labels, all existing routes,
+confirmation flows, POST/antiforgery, form ownership and gallery behavior.
+
+Debug and Release solution builds and both standalone harness builds succeeded
+with zero warnings/errors. Availability **15/15**, GalleryUpload/MVC **44/44**
+and Node **38/38** passed: **97 total**, including all 91 baseline checks and
+six new responsive regression checks. Chrome headless did not initialize, but
+installed Edge ran against the test-only SQLite fixture with synthetic images
+and data. Long-content desktop column proportions and focus recovery were
+refined after observing rendered behavior. Final browser run: **184 layout
+cases, zero failures** across BG/EN and the requested widths plus breakpoint
+boundaries; separate keyboard, focus, collapse, reduced-motion and no-JS
+navigation checks passed. Twenty synthetic screenshots were captured in
+ignored harness output. See [Responsive administration](docs/ADMIN-RESPONSIVENESS.md)
+for exact commands, fixture instructions, evidence and owner checklist.
+
+Physical smartphone, browser zoom, screen-reader, native-picker, complete manual
+mutation workflows and real SQL Server staging checks remain outstanding. No
+production startup, database or persistent upload operations, migrations,
+dependencies, controllers, public source, branch switch, commit, push or
+deployment. Implementation awaits manual owner review; Phase 3 was not started.
+
 ## 2026-12-20 — Phase 1 supported runtime and dependency modernization
 
 Started from a clean `feature/website-redesign` at `b76465f`. Updated Web,

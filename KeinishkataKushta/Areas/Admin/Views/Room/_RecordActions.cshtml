@@ -1,0 +1,6 @@
+@model KeinishkataKushta.Web.Areas.Admin.Models.RoomListItemViewModel
+<div class="admin-actions">
+    <a class="btn btn-sm btn-outline-primary" asp-action="Edit" asp-route-id="@Model.Id">@AdminText.Get("Edit")</a>
+    <a class="btn btn-sm btn-outline-secondary" asp-controller="Gallery" asp-action="Index" asp-route-roomId="@Model.Id">@AdminText.Get("Gallery")</a>
+    <a class="btn btn-sm btn-outline-danger" asp-action="Delete" asp-route-id="@Model.Id">@AdminText.Get("Delete")</a>
+</div>

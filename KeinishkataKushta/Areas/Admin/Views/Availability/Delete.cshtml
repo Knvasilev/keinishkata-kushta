@@ -4,9 +4,9 @@
 }
 <h1 class="h3">@ViewData["Title"]</h1>
 <p>@AdminText.Get("AvailabilityDeleteConfirm")</p>
-<p><strong class="text-break">@Model.RoomsUsed</strong><br />
+<p><strong class="admin-wrap">@Model.RoomsUsed</strong><br />
     @Model.Arrival.ToString("d") &ndash; @Model.Departure.ToString("d")</p>
-<form method="post" asp-action="Delete">
+<form method="post" asp-action="Delete" class="admin-actions">
     <input type="hidden" name="id" value="@Model.Id" />
     <input type="hidden" name="version" value="@Convert.ToBase64String(Model.Version)" />
     <button type="submit" class="btn btn-danger">@AdminText.Get("Delete")</button>

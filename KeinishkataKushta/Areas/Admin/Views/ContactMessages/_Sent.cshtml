@@ -1,0 +1,6 @@
+@using KeinishkataKushta.Infrastructure
+@model KeinishkataKushta.Data.Entities.ContactMessage
+@{
+    var sent = InquiryTime.InSofia(Model.CreatedUtc);
+}
+<time datetime="@sent.ToString("O")">@sent.ToString("g")</time>

@@ -14,8 +14,17 @@ using Microsoft.EntityFrameworkCore.Migrations.Operations;
 using Microsoft.Extensions.FileProviders;
 using Microsoft.Extensions.Logging.Abstractions;
 
+if (args.Contains("--admin-preview"))
+{
+    await AdminResponsivePreview.Run(args);
+    return;
+}
+
 var tests = new (string Name, Func<Task> Run)[]
 {
+    ("Responsive inquiry records preserve fields, ordering and secure actions in both layouts", AdminLocalizationChecks.ResponsiveInquiries),
+    ("Responsive room and availability records preserve fields, routes and filters", AdminLocalizationChecks.ResponsiveRoomsAndAvailability),
+    ("Responsive navigation, empty states and gallery forms preserve accessibility and form ownership", AdminLocalizationChecks.ResponsiveNavigationAndGallery),
     ("Admin culture defaults, persists independently, and enforces safe preference changes", AdminLocalizationChecks.Preferences),
     ("Admin pages, room prices, gallery captions and validation render in Bulgarian and English", AdminLocalizationChecks.PagesAndForms),
     ("Admin availability and inquiries use localized dates, feedback and secure mutations", AdminLocalizationChecks.AvailabilityAndInquiries),

@@ -33,11 +33,11 @@
       asp-action="UploadProperty"
       method="post"
       enctype="multipart/form-data"
-      class="border rounded p-4 mb-4 bg-light">
+      class="border rounded p-3 p-sm-4 mb-4 bg-light">
     @Html.AntiForgeryToken()
 
     <div class="row g-3 align-items-end">
-        <div class="col-lg-4">
+        <div class="col-xl-4">
             <label asp-for="Upload.Files" class="form-label">@AdminText.Get("Photos")</label>
             <input asp-for="Upload.Files"
                    type="file"
@@ -47,17 +47,17 @@
                    class="form-control" />
             <div class="form-text">@AdminText.Get("UploadHelp")</div>
         </div>
-        <div class="col-lg-3">
+        <div class="col-xl-3">
             <label asp-for="Upload.Caption" class="form-label">@AdminText.Get("OptionalCaptionBg")</label>
             <input asp-for="Upload.Caption"
                    class="form-control"
                    maxlength="500" placeholder="@AdminText.Get("CourtyardExample")" />
         </div>
-        <div class="col-lg-3">
+        <div class="col-xl-3">
             <label asp-for="Upload.CaptionEn" class="form-label">@AdminText.Get("OptionalCaptionEn")</label>
             <input asp-for="Upload.CaptionEn" class="form-control" maxlength="500" placeholder="@AdminText.Get("TavernExample")" />
         </div>
-        <div class="col-lg-2 d-grid">
+        <div class="col-xl-2 d-grid">
             <button class="btn btn-primary" type="submit">@AdminText.Get("UploadPhotos")</button>
         </div>
     </div>

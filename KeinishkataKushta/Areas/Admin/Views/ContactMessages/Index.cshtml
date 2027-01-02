@@ -1,4 +1,3 @@
-@using KeinishkataKushta.Infrastructure
 @model List<KeinishkataKushta.Data.Entities.ContactMessage>
 
 @{
@@ -15,29 +14,28 @@
 }
 else
 {
-    <div class="table-responsive">
+    <div class="admin-record-table admin-inquiry-table">
         <table class="table table-striped align-middle">
             <thead>
                 <tr>
-                    <th>@AdminText.Get("InquirySent")</th>
-                    <th>@AdminText.Get("Name")</th>
-                    <th>@AdminText.Get("InquiryEmail")</th>
-                    <th>@AdminText.Get("InquiryPhone")</th>
-                    <th>@AdminText.Get("InquiryStatus")</th>
-                    <th class="text-end">@AdminText.Get("Actions")</th>
+                    <th scope="col">@AdminText.Get("InquirySent")</th>
+                    <th scope="col">@AdminText.Get("Name")</th>
+                    <th scope="col">@AdminText.Get("InquiryEmail")</th>
+                    <th scope="col">@AdminText.Get("InquiryPhone")</th>
+                    <th scope="col">@AdminText.Get("InquiryStatus")</th>
+                    <th scope="col">@AdminText.Get("Actions")</th>
                 </tr>
             </thead>
             <tbody>
                 @foreach (var message in Model)
                 {
-                    var sent = InquiryTime.InSofia(message.CreatedUtc);
-                    <tr>
-                        <td><time datetime="@sent.ToString("O")">@sent.ToString("g")</time></td>
-                        <td>@message.Name</td>
+                    <tr data-record-id="@message.Id">
+                        <td><partial name="_Sent" model="message" /></td>
+                        <th scope="row" class="admin-wrap">@message.Name</th>
                         <td>
-                            <a href="mailto:@message.Email">@message.Email</a>
+                            <a class="admin-wrap" href="mailto:@message.Email">@message.Email</a>
                         </td>
-                        <td>
+                        <td class="admin-wrap">
                             @if (string.IsNullOrWhiteSpace(message.Phone))
                             {
                                 <span class="text-muted">-</span>
@@ -48,36 +46,18 @@ else
                             }
                         </td>
                         <td>
-                            @if (message.IsProcessed)
-                            {
-                                <span class="badge bg-success">@AdminText.Get("InquiryProcessed")</span>
-                            }
-                            else
-                            {
-                                <span class="badge bg-warning text-dark">@AdminText.Get("InquiryNew")</span>
-                            }
+                            <partial name="_Status" model="message" />
                         </td>
-                        <td class="text-end">
-                            <a class="btn btn-sm btn-outline-primary"
-                               asp-area="Admin"
-                               asp-controller="ContactMessages"
-                               asp-action="Details"
-                               asp-route-id="@message.Id">@AdminText.Get("Details")</a>
-
-                            <form asp-area="Admin"
-                                  asp-controller="ContactMessages"
-                                  asp-action="Delete"
-                                  asp-route-id="@message.Id"
-                                  method="post"
-                                  class="d-inline"
-                                  data-admin-confirm="@AdminText.Get("DeleteInquiryConfirm")">
-                                @Html.AntiForgeryToken()
-                                <button type="submit" class="btn btn-sm btn-outline-danger">@AdminText.Get("Delete")</button>
-                            </form>
-                        </td>
+                        <td><partial name="_RecordActions" model="message" /></td>
                     </tr>
                 }
             </tbody>
         </table>
     </div>
+    <ul class="admin-record-cards list-unstyled">
+        @foreach (var message in Model)
+        {
+            <partial name="_RecordCard" model="message" />
+        }
+    </ul>
 }

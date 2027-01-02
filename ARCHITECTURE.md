@@ -153,6 +153,21 @@ number formatting. The admin adopts the calendar's `en-GB` convention.
   The gallery retains its native warning before navigating away from
   unsaved captions. See [DEVLOG](DEVLOG.md) for executed checks.
 
+### Responsive administration (Phase 2)
+
+The inquiry, availability and room lists share their existing server-side models
+between semantic desktop tables and labeled mobile record cards. Typed
+page-specific partials share the existing actions and repeated date/status/cover
+rendering. The layout uses the bundled Bootstrap Collapse, with a no-JS-visible
+navigation fallback; the gallery caption editor and all editing forms stay
+single-instance. Cards are used below 992px for inquiries and availability,
+below 1200px for rooms; the navbar collapses below 1200px. The owner accepted
+MOB-01 through MOB-04 on 31 December 2026 after manual functional and visual
+review. All 97 automated checks and 184 Edge layout cases passed in the
+implementation verification. The isolated preview and verification limitations
+are recorded in [Responsive administration](docs/ADMIN-RESPONSIVENESS.md).
+The controller contracts, authorization, antiforgery, storage and schema are unchanged.
+
 ## Data model and migration history
 
 `AppDbContext` exposes five sets:
@@ -183,4 +198,4 @@ Designer metadata exists alongside migrations except the admin/euro migration, w
 
 Configuration uses `ConnectionStrings:DefaultConnection` and optional admin seed keys through ASP.NET configuration providers. See README for local setup; keep values in local secrets/environment configuration. Upload files require persistent storage and coordinated database/file backups; they are not contained in database rows or source control.
 
-Source review and the checks recorded in [DEVLOG.md](DEVLOG.md) do not establish production readiness. Real SQL concurrency, login through middleware, storage permissions, deployment/proxy behavior, accessibility with assistive technology, and full-page visual results remain unverified. Risks and proposed work are in [DESIGN.md](DESIGN.md) and [ROADMAP.md](ROADMAP.md).
+Source review and the checks recorded in [DEVLOG.md](DEVLOG.md) do not establish production readiness. Real SQL Server staging, production login and session behavior, storage permissions, deployment/proxy behavior, and accessibility with assistive technology remain unverified. Phase 2's synthetic Edge layout results and owner acceptance do not establish physical-device, actual browser zoom or independent Chrome coverage. Risks and proposed work are in [DESIGN.md](DESIGN.md) and [ROADMAP.md](ROADMAP.md).

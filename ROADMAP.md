@@ -51,7 +51,12 @@ Acceptance: reviewable design and content specification, route compatibility lis
 3. Property gallery and lightbox consistency.
 4. Contact and nearby places. **Nearby Attractions complete**, owner-approved on 7 December 2026. [Implementation and verification](docs/NEARBY-PLACES-PHASE42.md) **Contact redesign complete**, owner-approved on 8 December 2026 after passing all 11 manual checks. [Contact acceptance and verification](DEVLOG.md#2026-12-08--finalize-approved-contact-page)
 5. Calendar visual integration, preserving date policy and AJAX/native fallbacks.
-6. Admin forms, tables and navigation.
+6. Admin forms, tables and navigation. **Responsive administration complete and
+   owner-approved on 31 December 2026 (Phase 2, MOB-01 through MOB-04)**. See
+   [Responsive administration](docs/ADMIN-RESPONSIVENESS.md) for the accepted
+   breakpoints, 97 passing automated checks, 184 passing Edge layout cases,
+   manual acceptance and remaining verification limitations. Production SQL
+   Server staging, hosting and security review remain separate requirements.
 
 Each increment should have a small diff, BG/EN screenshot comparison, relevant behavior checks and rollback plan. Keep existing slugs, controller contracts, publication filtering, photo order/cover independence and private-data boundaries. Existing images and migrations remain unchanged unless a later task explicitly authorizes otherwise.
 

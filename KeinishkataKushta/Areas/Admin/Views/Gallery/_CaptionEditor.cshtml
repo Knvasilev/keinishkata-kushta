@@ -58,7 +58,7 @@
                 && !string.IsNullOrWhiteSpace(image.CaptionEn) ? image.CaptionEn : image.Caption;
             var prefix = $"Rows[{index}]";
             var source = roomId.HasValue ? $"~/uploads/rooms/{roomId}/{image.FileName}" : $"~/uploads/property/{image.FileName}";
-            <div class="col-sm-6 col-lg-4 col-xl-3" data-caption-row>
+            <div class="col-md-6 col-lg-4 col-xxl-3" data-caption-row>
                 <div class="card h-100">
                     <img class="card-img-top admin-property-image" src="@Url.Content(source)" alt="@(string.IsNullOrWhiteSpace(caption) ? AdminText.Get("PhotoAlt", image.Id) : caption)" loading="lazy" decoding="async" />
                     <div class="card-body">

@@ -8,7 +8,7 @@
         <input type="hidden" name="roomId" value="@Model.RoomId" />
     }
     <label for="photo-position-@Model.Id" class="form-label small">@AdminText.Get("PhotoPosition")</label>
-    <div class="input-group input-group-sm">
+    <div class="input-group input-group-sm admin-position-group">
         <input id="photo-position-@Model.Id" name="position" type="number" class="form-control"
                value="@Model.Position" min="1" max="@Model.Total" step="1" required
                aria-label="@AdminText.Get("PhotoPositionLabel", Model.Id)" />

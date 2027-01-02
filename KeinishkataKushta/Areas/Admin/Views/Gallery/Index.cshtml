@@ -9,7 +9,7 @@
     ViewData["CaptionRoomId"] = Model.RoomId;
 }
 
-<h1 class="text-break">@ViewData["Title"]</h1>
+<h1 class="admin-wrap">@ViewData["Title"]</h1>
 
 @if (TempData["Err"] != null)
 {
@@ -48,8 +48,10 @@
 		<input asp-for="Upload.CaptionEn" class="form-control" maxlength="500" />
 	</div>
 
-	<button class="btn btn-primary" type="submit">@AdminText.Get("UploadPhotos")</button>
-	<a class="btn btn-secondary" asp-area="Admin" asp-controller="Room" asp-action="Index">@AdminText.Get("BackToRooms")</a>
+	<div class="admin-actions">
+		<button class="btn btn-primary" type="submit">@AdminText.Get("UploadPhotos")</button>
+		<a class="btn btn-secondary" asp-area="Admin" asp-controller="Room" asp-action="Index">@AdminText.Get("BackToRooms")</a>
+	</div>
 </form>
 
 <hr />

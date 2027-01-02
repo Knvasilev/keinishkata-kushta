@@ -1,0 +1,9 @@
+@model KeinishkataKushta.Data.Entities.ContactMessage
+@if (Model.IsProcessed)
+{
+    <span class="badge bg-success">@AdminText.Get("InquiryProcessed")</span>
+}
+else
+{
+    <span class="badge bg-warning text-dark">@AdminText.Get("InquiryNew")</span>
+}
